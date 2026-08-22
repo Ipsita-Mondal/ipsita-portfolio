@@ -85,9 +85,9 @@ function FeatureCard({ feature, index }: { feature: typeof features[0]; index: n
       className={`group relative transition-all duration-700 ${
         isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
       }`}
-      style={{ transitionDelay: `\${index * 100}ms` }}
+      style={{ transitionDelay: `${index * 100}ms` }}
     >
-      <Link href={`/blogs/\${feature.slug}`} className="block">
+      <Link href={`/blogs/${feature.slug}`} className="block">
         <div className="flex flex-col lg:flex-row gap-8 lg:gap-16 py-12 lg:py-20 border-b border-foreground/10 hover:bg-foreground/5 transition-colors -mx-6 px-6 lg:-mx-12 lg:px-12 rounded-3xl">
           {/* Number */}
           <div className="shrink-0">

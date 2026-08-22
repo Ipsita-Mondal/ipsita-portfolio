@@ -65,7 +65,7 @@ export function InfrastructureSection() {
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
           {/* Left: Content */}
           <div
-            className={`transition-all duration-700 \${
+            className={`transition-all duration-700 ${
               isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-8"
             }`}
           >
@@ -93,7 +93,7 @@ export function InfrastructureSection() {
 
           {/* Right: Skill list */}
           <div
-            className={`transition-all duration-700 delay-200 \${
+            className={`transition-all duration-700 delay-200 ${
               isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-8"
             }`}
           >
@@ -112,13 +112,13 @@ export function InfrastructureSection() {
                 {skillCategories.map((category, index) => (
                   <div
                     key={category.title}
-                    className={`px-6 py-5 border-b border-foreground/5 last:border-b-0 flex flex-col justify-center transition-all duration-300 \${
+                    className={`px-6 py-5 border-b border-foreground/5 last:border-b-0 flex flex-col justify-center transition-all duration-300 ${
                       activeCategory === index ? "bg-foreground/[0.03]" : ""
                     }`}
                   >
                     <div className="flex items-start gap-4">
                       <span 
-                        className={`w-2 h-2 mt-2 rounded-full shrink-0 transition-colors duration-300 \${
+                        className={`w-2 h-2 mt-2 rounded-full shrink-0 transition-colors duration-300 ${
                           activeCategory === index ? "bg-foreground" : "bg-foreground/20"
                         }`}
                       />

@@ -74,7 +74,7 @@ export function HowItWorksSection() {
             Experience
           </span>
           <h2
-            className={`text-4xl lg:text-6xl font-display tracking-tight transition-all duration-700 \${
+            className={`text-4xl lg:text-6xl font-display tracking-tight transition-all duration-700 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             }`}
           >
@@ -91,7 +91,7 @@ export function HowItWorksSection() {
                 key={step.number}
                 type="button"
                 onClick={() => setActiveStep(index)}
-                className={`w-full text-left py-8 border-b border-background/10 transition-all duration-500 group \${
+                className={`w-full text-left py-8 border-b border-background/10 transition-all duration-500 group ${
                   activeStep === index ? "opacity-100" : "opacity-40 hover:opacity-70"
                 }`}
               >
@@ -140,10 +140,10 @@ export function HowItWorksSection() {
                 <pre className="text-background/70 whitespace-pre-wrap break-words">
                   {experiences[activeStep].code.split('. ').map((sentence, index, array) => (
                     <div 
-                      key={`\${activeStep}-\${index}`} 
+                      key={`${activeStep}-${index}`} 
                       className="leading-loose code-line-reveal mb-2"
                       style={{ 
-                        animationDelay: `\${index * 150}ms`,
+                        animationDelay: `${index * 150}ms`,
                       }}
                     >
                       <span className="text-background/40 select-none mr-4">{(index + 1).toString().padStart(2, '0')}</span>

@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next'
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://avi-potfolio.vercel.app'
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://avicodes.tech'
 
   return {
     rules: {
