@@ -5,11 +5,11 @@ import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
-  { name: "Home", href: "#" },
-  { name: "Work", href: "#work" },
-  { name: "Experience", href: "#experience" },
-  { name: "Skills", href: "#skills" },
-  { name: "Services", href: "#services" },
+  { name: "Home", href: "/" },
+  { name: "Work", href: "/work" },
+  { name: "Experience", href: "/experience" },
+  { name: "FAQ", href: "/faq" },
+  { name: "Blogs", href: "/blogs" },
 ];
 
 export function Navigation() {
@@ -45,7 +45,7 @@ export function Navigation() {
           }`}
         >
           {/* Logo */}
-          <a href="#" className="flex items-center gap-2 group">
+          <a href="/" className="flex items-center gap-2 group">
             <span className={`font-display tracking-tight transition-all duration-500 ${isScrolled ? "text-xl" : "text-2xl"}`}>Avi Srivastava</span>
           </a>
 

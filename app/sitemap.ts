@@ -1,21 +1,54 @@
 import { MetadataRoute } from 'next'
+import { blogs } from '@/lib/blogs'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  // Using the framer URL from earlier as the base, or a generic one. Let's use the one from the prompt.
-  const baseUrl = 'https://humble-calendar-990661.framer.app'
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://avicodes.tech/'
 
-  return [
+  const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
       lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 1.0,
+    },
+    {
+      url: `${baseUrl}/work`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/experience`,
+      lastModified: new Date(),
       changeFrequency: 'monthly',
-      priority: 1,
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/blogs`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/faq`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.7,
     },
     {
       url: `${baseUrl}/contact`,
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.8,
-    }
+    },
   ]
+
+  const blogRoutes: MetadataRoute.Sitemap = blogs.map((blog) => ({
+    url: `${baseUrl}/blogs/${blog.slug}`,
+    lastModified: new Date(),
+    changeFrequency: 'monthly',
+    priority: 0.7,
+  }))
+
+  return [...staticRoutes, ...blogRoutes]
 }

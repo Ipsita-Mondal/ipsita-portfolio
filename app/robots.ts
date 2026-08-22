@@ -1,12 +1,14 @@
 import { MetadataRoute } from 'next'
 
 export default function robots(): MetadataRoute.Robots {
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://avi-potfolio.vercel.app'
+
   return {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: '/private/',
+      disallow: ['/private/', '/api/'],
     },
-    sitemap: 'https://humble-calendar-990661.framer.app/sitemap.xml',
+    sitemap: `${baseUrl}/sitemap.xml`,
   }
 }
