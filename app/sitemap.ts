@@ -43,11 +43,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ]
 
+  const featuredSlugs = new Set([
+    'workpunkt-saas',
+    'cyted-ai-visibility',
+    'influmojo-marketplace',
+    'sapphire-broking-systems',
+  ])
+
   const blogRoutes: MetadataRoute.Sitemap = blogs.map((blog) => ({
     url: `${baseUrl}/blogs/${blog.slug}`,
     lastModified: new Date(),
     changeFrequency: 'monthly',
-    priority: 0.7,
+    priority: featuredSlugs.has(blog.slug) ? 0.9 : 0.7,
   }))
 
   return [...staticRoutes, ...blogRoutes]
