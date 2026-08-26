@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 
 const features = [
   {
@@ -33,141 +34,173 @@ const features = [
     image: "/projects/influmojo.jpeg",
     slug: "influmojo-marketplace",
   },
-  {
-    number: "05",
-    title: "Sapphire Broking",
-    description: "High-performance trading dashboards & financial APIs • Go, Next.js",
-    image: "/projects/sapphire.png",
-    slug: "sapphire-broking-systems",
-  },
-  {
-    number: "06",
-    title: "StudySync",
-    description: "Real-time learning and collaboration platform • Socket.IO, Next.js",
-    image: "/projects/delhiwalahalwai.png",
-    slug: "studysync-learning",
-  },
-  {
-    number: "07",
-    title: "Vanik",
-    description: "Agricultural AI platform with RAG capabilities & vector embeddings • LLMs, LangChain",
-    image: "/projects/cyted.jpeg",
-    slug: "vanik-ai",
-  },
-  {
-    number: "08",
-    title: "CityCare",
-    description: "Healthcare management dashboard for hospital workflows • Next.js, Node.js",
-    image: "/projects/workpunkt.jpeg",
-    slug: "citycare-dashboard",
-  }
 ];
 
-function FeatureCard({ feature, index }: { feature: typeof features[0]; index: number }) {
-  const [isVisible, setIsVisible] = useState(false);
-  const cardRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) setIsVisible(true);
-      },
-      { threshold: 0.2 }
-    );
-
-    if (cardRef.current) observer.observe(cardRef.current);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <div
-      ref={cardRef}
-      className={`group relative transition-all duration-700 ${
-        isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
-      }`}
-      style={{ transitionDelay: `${index * 100}ms` }}
-    >
-      <Link href={`/blogs/${feature.slug}`} className="block">
-        <div className="flex flex-col lg:flex-row gap-8 lg:gap-16 py-12 lg:py-20 border-b border-foreground/10 hover:bg-foreground/5 transition-colors -mx-6 px-6 lg:-mx-12 lg:px-12 rounded-3xl">
-          {/* Number */}
-          <div className="shrink-0">
-            <span className="font-mono text-sm text-muted-foreground">{feature.number}</span>
-          </div>
-          
-          {/* Content */}
-          <div className="flex-1 grid lg:grid-cols-2 gap-8 items-center">
-            <div>
-              <h3 className="text-3xl lg:text-4xl font-display mb-4 group-hover:translate-x-2 transition-transform duration-500">
-                {feature.title}
-              </h3>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                {feature.description}
-              </p>
-            </div>
-            
-            {/* Visual */}
-            <div className="flex justify-center lg:justify-end">
-              <div className="w-full max-w-[320px] aspect-video relative overflow-hidden rounded-xl border border-foreground/10 group-hover:scale-105 transition-transform duration-700">
-                <Image 
-                  src={feature.image} 
-                  alt={feature.title} 
-                  fill
-                  className="object-cover"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </Link>
-    </div>
-  );
-}
-
 export function FeaturesSection() {
-  const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
+  const stickyRef = useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [headerVisible, setHeaderVisible] = useState(false);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) setIsVisible(true);
+        if (entry.isIntersecting) setHeaderVisible(true);
       },
       { threshold: 0.1 }
     );
-
     if (sectionRef.current) observer.observe(sectionRef.current);
     return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const section = sectionRef.current;
+      if (!section) return;
+
+      const rect = section.getBoundingClientRect();
+      const sectionTop = -rect.top;
+      const sectionHeight = section.offsetHeight - window.innerHeight;
+
+      // Guard: only track while pinned
+      if (sectionTop < 0 || sectionTop > sectionHeight) return;
+
+      // Map scroll progress (0–1) across the 4 panels
+      const progress = sectionTop / sectionHeight;
+      const index = Math.min(
+        features.length - 1,
+        Math.floor(progress * features.length)
+      );
+      setActiveIndex(index);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
     <section
       id="work"
       ref={sectionRef}
-      className="relative py-24 lg:py-32"
+      // Total scroll height = (number of panels + 1 for entry/exit breathing room) * 100vh
+      style={{ height: `${(features.length + 1) * 100}vh` }}
+      className="relative"
     >
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
-        {/* Header */}
-        <div className="mb-16 lg:mb-24">
-          <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6">
-            <span className="w-8 h-px bg-foreground/30" />
-            Selected Work
-          </span>
-          <h2
-            className={`text-4xl lg:text-6xl font-display tracking-tight transition-all duration-700 ${
-              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-            }`}
-          >
-            My featured
-            <br />
-            <span className="text-muted-foreground">projects</span>
-          </h2>
-        </div>
+      {/* Sticky container — stays fixed while section is in view */}
+      <div ref={stickyRef} className="sticky top-0 h-screen overflow-hidden">
+        <div className="h-full max-w-[1400px] mx-auto px-6 lg:px-12 flex flex-col justify-center">
 
-        {/* Features List */}
-        <div>
-          {features.map((feature, index) => (
-            <FeatureCard key={feature.number} feature={feature} index={index} />
-          ))}
+          {/* Header */}
+          <div className="mb-10 lg:mb-14">
+            <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-4">
+              <span className="w-8 h-px bg-foreground/30" />
+              Selected Work
+            </span>
+            <div className="flex items-end justify-between gap-4">
+              <h2
+                className={`text-4xl lg:text-6xl font-display tracking-tight transition-all duration-700 ${
+                  headerVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+                }`}
+              >
+                My featured
+                <br />
+                <span className="text-muted-foreground">projects</span>
+              </h2>
+
+              {/* Progress dots */}
+              <div className="flex items-center gap-2 pb-2">
+                {features.map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => {
+                      const section = sectionRef.current;
+                      if (!section) return;
+                      const sectionTop = section.offsetTop;
+                      const sectionHeight = section.offsetHeight - window.innerHeight;
+                      const target = sectionTop + (i / features.length) * sectionHeight + 10;
+                      window.scrollTo({ top: target, behavior: "smooth" });
+                    }}
+                    className={`rounded-full transition-all duration-300 ${
+                      i === activeIndex
+                        ? "w-6 h-2 bg-foreground"
+                        : "w-2 h-2 bg-foreground/20 hover:bg-foreground/40"
+                    }`}
+                    aria-label={`Go to project ${i + 1}`}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Card stack — only the active card is visible, entering from the right */}
+          <div className="relative flex-1 max-h-[60vh]">
+            {features.map((feature, index) => {
+              const isActive = index === activeIndex;
+              const isPast = index < activeIndex;
+
+              return (
+                <div
+                  key={feature.slug}
+                  className="absolute inset-0 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  style={{
+                    transform: isActive
+                      ? "translateX(0%)"
+                      : isPast
+                      ? "translateX(-6%) scale(0.97)"
+                      : "translateX(100%)",
+                    opacity: isActive ? 1 : isPast ? 0 : 0,
+                    pointerEvents: isActive ? "auto" : "none",
+                  }}
+                >
+                  <Link href={`/blogs/${feature.slug}`} className="block h-full group">
+                    <div className="h-full grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+                      {/* Left: text */}
+                      <div>
+                        <span className="font-mono text-xs text-muted-foreground mb-4 block">
+                          {feature.number} / {String(features.length).padStart(2, "0")}
+                        </span>
+                        <h3 className="text-4xl lg:text-6xl font-display mb-6 group-hover:translate-x-2 transition-transform duration-500 leading-tight">
+                          {feature.title}
+                        </h3>
+                        <p className="text-lg text-muted-foreground leading-relaxed max-w-md">
+                          {feature.description}
+                        </p>
+                        <div className="mt-8 inline-flex items-center gap-2 text-sm font-medium group/link">
+                          <span>Read Case Study</span>
+                          <ArrowUpRight className="w-4 h-4 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
+                        </div>
+                      </div>
+
+                      {/* Right: image */}
+                      <div className="relative w-full h-full max-h-[50vh] overflow-hidden rounded-2xl border border-foreground/10 group-hover:border-foreground/30 transition-colors duration-500">
+                        <Image
+                          src={feature.image}
+                          alt={feature.title}
+                          fill
+                          className="object-cover group-hover:scale-105 transition-transform duration-700"
+                          priority={index === 0}
+                        />
+                      </div>
+                    </div>
+                  </Link>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* View all projects CTA */}
+          <div className="mt-8 flex items-center justify-between border-t border-foreground/10 pt-6">
+            <span className="font-mono text-xs text-muted-foreground">
+              {activeIndex + 1} of {features.length} featured
+            </span>
+            <Link
+              href="/work"
+              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium border border-foreground/20 rounded-full hover:bg-foreground/5 transition-all"
+            >
+              View all projects
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
         </div>
       </div>
     </section>
