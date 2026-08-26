@@ -146,7 +146,7 @@ export default function FaqPage() {
       </section>
 
       <section className="py-20 lg:py-28">
-        <div className="max-w-[900px] mx-auto px-6 lg:px-12">
+        <div className="max-w-[1100px] mx-auto px-6 lg:px-12">
           <div className="divide-y divide-foreground/10">
             {faqs.map((faq, index) => (
               <details
@@ -154,13 +154,13 @@ export default function FaqPage() {
                 className="group py-8"
                 open={index === 0}
               >
-                <summary className="cursor-pointer list-none flex items-start justify-between gap-6">
-                  <h2 className="text-xl lg:text-2xl font-display pr-4">{faq.question}</h2>
-                  <span className="font-mono text-sm text-muted-foreground mt-1 shrink-0 group-open:rotate-45 transition-transform">
+                <summary className="cursor-pointer list-none flex items-start justify-between gap-6 transition-all duration-300">
+                  <h2 className="text-xl lg:text-2xl font-display pr-4 transition-all duration-300">{faq.question}</h2>
+                  <span className="font-mono text-sm text-muted-foreground mt-1 shrink-0 group-open:rotate-45 transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]">
                     +
                   </span>
                 </summary>
-                <p className="mt-4 text-muted-foreground leading-relaxed text-lg">
+                <p className="mt-4 text-muted-foreground leading-relaxed text-lg transition-all duration-300 animate-fade-in">
                   {faq.answer}
                 </p>
               </details>

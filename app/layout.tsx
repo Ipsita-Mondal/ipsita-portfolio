@@ -54,8 +54,8 @@ export const metadata: Metadata = {
     images: ['/avi.png'],
   },
   icons: {
-    icon: '/favicon.ico',
-    shortcut: '/favicon.ico',
+    icon: '/favicon.svg',
+    shortcut: '/favicon.svg',
     apple: '/apple-icon.png',
   },
   robots: {
