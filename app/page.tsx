@@ -14,8 +14,9 @@ export default function Home() {
       <FeaturesSection />
       <HowItWorksSection />
       <InfrastructureSection />
-      <PricingSection />
+      {/* <PricingSection /> */}
       <FooterSection />
     </main>
   );
 }
+  

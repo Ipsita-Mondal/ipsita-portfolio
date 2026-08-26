@@ -6,8 +6,8 @@ import { AnimatedWave } from "./animated-wave";
 
 const socialLinks = [
   { name: "LinkedIn", href: "https://www.linkedin.com/in/avi-srivastava26/" },
-  { name: "GitHub", href: "#" },
-  { name: "Codolio", href: "#" },
+  { name: "GitHub", href: "https://github.com/avinormie" },
+  { name: "Codolio", href: "https://codolio.com/profile/avi_sriv" },
 ];
 
 export function FooterSection() {
