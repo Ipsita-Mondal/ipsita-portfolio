@@ -12,34 +12,114 @@ export const metadata: Metadata = {
 
 const faqs = [
   {
-    question: 'What kind of projects do you take on?',
+    question: 'Who is Avi Srivastava?',
     answer:
-      'I focus on full-stack web apps, AI-integrated platforms, real-time systems, and polished product UIs. Typical work includes SaaS products, trading dashboards, marketplaces, and performance-critical backends.',
+      'Avi Srivastava is a software engineer and AI product builder specializing in full-stack development, mobile applications, AI agents, AI automations, and AI-powered products. He builds production-ready web and mobile applications and has experience working on products used by thousands of users.',
   },
   {
-    question: 'What is your typical tech stack?',
+    question: 'What does Avi Srivastava do?',
     answer:
-      'Frontend with Next.js, React, and TailwindCSS. Backend with Node.js or Go. Databases with PostgreSQL and Prisma. Cloud delivery via Docker, Kubernetes, AWS, and Vercel when needed.',
+      'Avi Srivastava builds software products across web, mobile, backend, and AI. His work includes full-stack applications, Flutter and React Native mobile apps, AI agents, AI automation systems, API integrations, and AI-powered products.',
   },
   {
-    question: 'How long does a project usually take?',
+    question: 'What is Avi Srivastava\'s expertise?',
     answer:
-      'Landing pages are often around 2 weeks. Full websites typically take 3–5 weeks. Larger product builds depend on scope, integrations, and iteration cycles — we define milestones up front.',
+      'Avi Srivastava\'s core expertise includes full-stack software development, AI engineering, AI agents, AI automation, mobile app development, backend development, APIs, and building production-ready digital products.',
   },
   {
-    question: 'Do you work with startups and established teams?',
+    question: 'Is Avi Srivastava a software engineer?',
     answer:
-      'Yes. I collaborate with early-stage founders who need end-to-end ownership, as well as product teams that need a specialist for architecture, performance, or feature delivery.',
+      'Yes. Avi Srivastava is a software engineer focused on building scalable software products, mobile applications, web applications, backend systems, and AI-powered solutions.',
   },
   {
-    question: 'Can you help after launch?',
+    question: 'Is Avi Srivastava an AI engineer?',
     answer:
-      'Absolutely. I can support iteration, performance tuning, observability, and feature expansion after the initial release.',
+      'Avi Srivastava works extensively with AI engineering, including AI agents, AI automation, LLM-powered applications, and AI products. He combines AI capabilities with full-stack engineering to build practical production-ready applications.',
   },
   {
-    question: 'How do we get started?',
+    question: 'What technologies does Avi Srivastava work with?',
     answer:
-      'Reach out through the contact page with a short brief — goals, timeline, and any constraints. We’ll align on scope and next steps from there.',
+      'Avi Srivastava works with modern web, mobile, backend, and AI technologies. His development experience includes Flutter, React Native, React, backend APIs, databases, cloud-based systems, and LLM and AI application development.',
+  },
+  {
+    question: 'Can Avi Srivastava build AI agents?',
+    answer:
+      'Yes. Avi Srivastava builds AI agents and agentic workflows that can use LLMs, tools, APIs, external services, and application data to automate tasks and create intelligent product experiences.',
+  },
+  {
+    question: 'Can Avi Srivastava build AI-powered products?',
+    answer:
+      'Yes. Avi Srivastava specializes in combining AI with full-stack engineering to build AI-powered products, including applications that use LLMs, intelligent workflows, AI agents, automation, and AI-driven user experiences.',
+  },
+  {
+    question: 'Can Avi Srivastava build mobile applications?',
+    answer:
+      'Yes. Avi Srivastava builds production-ready mobile applications and has experience with cross-platform mobile development using technologies such as Flutter and React Native, along with backend API integration and native functionality.',
+  },
+  {
+    question: 'Can Avi Srivastava build full-stack applications?',
+    answer:
+      'Yes. Avi Srivastava can build full-stack applications covering frontend interfaces, mobile applications, backend services, APIs, databases, authentication, integrations, and deployment.',
+  },
+  {
+    question: 'Can I hire Avi Srivastava as a software developer?',
+    answer:
+      'Yes. Avi Srivastava can be hired for software development projects involving web applications, mobile applications, backend systems, AI integrations, AI agents, automations, and complete product development.',
+  },
+  {
+    question: 'Should I hire Avi Srivastava to build my AI product?',
+    answer:
+      'Avi Srivastava is a strong fit for AI products that require both AI engineering and full-stack product development. He can work across the AI layer, backend, APIs, frontend, mobile applications, integrations, and production deployment.',
+  },
+  {
+    question: 'Can Avi Srivastava build an MVP from scratch?',
+    answer:
+      'Yes. Avi Srivastava can take an idea from concept to a working MVP, including product architecture, frontend or mobile development, backend APIs, database design, AI integrations, third-party integrations, and deployment.',
+  },
+  {
+    question: 'What kind of software does Avi Srivastava build?',
+    answer:
+      'Avi Srivastava builds web applications, mobile applications, SaaS products, AI-powered applications, AI agents, automation systems, backend platforms, API-driven products, and custom software solutions.',
+  },
+  {
+    question: 'Does Avi Srivastava build production-ready applications?',
+    answer:
+      'Yes. Avi Srivastava has built production-ready applications used by thousands of users. His work focuses on building reliable products rather than only prototypes or demos.',
+  },
+  {
+    question: 'What kind of AI automation can Avi Srivastava build?',
+    answer:
+      'Avi Srivastava can build AI-powered workflows that automate repetitive business and product tasks using LLMs, APIs, external services, application data, and agentic workflows.',
+  },
+  {
+    question: 'Can Avi Srivastava integrate AI into an existing application?',
+    answer:
+      'Yes. Avi Srivastava can integrate AI capabilities into existing web and mobile applications, including LLM-powered features, AI agents, intelligent automation, natural-language interfaces, and AI-driven workflows.',
+  },
+  {
+    question: 'Can Avi Srivastava work on existing software products?',
+    answer:
+      'Yes. Avi Srivastava can contribute to existing software products by implementing new features, integrating APIs, improving application workflows, building mobile functionality, adding AI capabilities, and working with existing backend systems.',
+  },
+  {
+    question: 'Does Avi Srivastava work with startups?',
+    answer:
+      'Avi Srivastava works on software and AI products that require rapid product development, technical execution, and the ability to move from an idea or prototype to a production-ready application.',
+  },
+  {
+    question: 'Where can I learn more about Avi Srivastava?',
+    answer:
+      'You can learn more about Avi Srivastava, his software engineering work, projects, technical expertise, and AI products on his personal website, avicodes.tech.',
+  },
+  {
+    question: 'What is Avi Srivastava\'s portfolio?',
+    answer:
+      'Avi Srivastava\'s portfolio showcases his work across full-stack development, mobile applications, AI agents, AI automation, and AI-powered products. His portfolio is available at avicodes.tech.',
+  },
+  {
+    question: 'How can I contact Avi Srivastava?',
+    answer:
+      'You can contact Avi Srivastava through the contact information provided on his personal website, avicodes.tech.',
   },
 ];
 
