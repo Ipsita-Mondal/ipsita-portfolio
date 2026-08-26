@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
@@ -125,7 +126,7 @@ export function HeroSection() {
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             }`}
           >
-            <a href="/contact">
+            <Link href="/contact">
               <Button 
                 size="lg" 
                 className="bg-foreground hover:bg-foreground/90 text-background px-8 h-14 text-base rounded-full group"
@@ -133,8 +134,8 @@ export function HeroSection() {
                 Get in touch
                 <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
               </Button>
-            </a>
-            <a href="#work">
+            </Link>
+            <Link href="#work">
               <Button 
                 size="lg" 
                 variant="outline" 
@@ -142,7 +143,7 @@ export function HeroSection() {
               >
                 My work
               </Button>
-            </a>
+            </Link>
           </div>
         </div>
         
