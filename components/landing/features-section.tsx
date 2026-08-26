@@ -39,7 +39,6 @@ const features = [
 export function FeaturesSection() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -47,35 +46,31 @@ export function FeaturesSection() {
       if (!container) return;
 
       const rect = container.getBoundingClientRect();
-      const scrollStart = 0;
-      const scrollEnd = -rect.height + window.innerHeight;
-
-      // When section enters viewport from bottom
+      
+      // Section hasn't entered viewport yet
       if (rect.top > 0) {
         setActiveIndex(0);
-        setScrollProgress(0);
         return;
       }
 
-      // When section exits viewport from top
+      // Section has left viewport
       if (rect.bottom < window.innerHeight) {
-        setActiveIndex(features.length - 1);
-        setScrollProgress(1);
         return;
       }
 
-      // Calculate progress through the section (0 to 1)
-      const rawProgress = Math.abs(rect.top) / (rect.height - window.innerHeight);
-      const progress = Math.max(0, Math.min(1, rawProgress));
+      // Calculate which project should be active based on scroll position
+      // Each project gets equal scroll distance
+      const scrolled = Math.abs(rect.top);
+      const totalScrollHeight = rect.height - window.innerHeight;
+      const progress = scrolled / totalScrollHeight;
       
-      // Determine which panel should be active
-      const index = Math.min(
+      // Map progress to index (0 to features.length - 1)
+      const newIndex = Math.min(
         features.length - 1,
-        Math.floor(progress * features.length)
+        Math.max(0, Math.floor(progress * features.length))
       );
-
-      setActiveIndex(index);
-      setScrollProgress(progress);
+      
+      setActiveIndex(newIndex);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -87,22 +82,23 @@ export function FeaturesSection() {
     <div
       ref={containerRef}
       className="relative"
-      style={{ height: `${features.length * 100}vh` }}
+      style={{ height: `${(features.length + 0.5) * 100}vh` }}
     >
-      <div className="sticky top-0 h-screen overflow-hidden">
+      {/* Sticky container that holds the content in place */}
+      <div className="sticky top-0 h-screen w-full">
         <section
           id="work"
           aria-label="Featured projects"
-          className="h-full flex flex-col justify-center"
+          className="h-full w-full flex items-center justify-center overflow-hidden"
         >
           <div className="max-w-[1400px] mx-auto px-6 lg:px-12 w-full">
             {/* Header */}
-            <div className="mb-10 lg:mb-14">
+            <div className="mb-12 lg:mb-16">
               <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-4">
                 <span className="w-8 h-px bg-foreground/30" />
                 Selected Work
               </span>
-              <div className="flex items-end justify-between gap-4">
+              <div className="flex items-end justify-between gap-4 flex-wrap">
                 <h2 className="text-4xl lg:text-6xl font-display tracking-tight">
                   My featured
                   <br />
@@ -117,7 +113,8 @@ export function FeaturesSection() {
                       onClick={() => {
                         const container = containerRef.current;
                         if (!container) return;
-                        const targetScroll = container.offsetTop + (i / features.length) * (container.offsetHeight - window.innerHeight);
+                        const sectionHeight = container.offsetHeight - window.innerHeight;
+                        const targetScroll = container.offsetTop + (i / features.length) * sectionHeight;
                         window.scrollTo({ top: targetScroll, behavior: "smooth" });
                       }}
                       className={`rounded-full transition-all duration-300 ${
@@ -126,70 +123,74 @@ export function FeaturesSection() {
                           : "w-2 h-2 bg-foreground/20 hover:bg-foreground/40"
                       }`}
                       aria-label={`Go to project ${i + 1}`}
+                      aria-current={i === activeIndex ? "true" : "false"}
                     />
                   ))}
                 </nav>
               </div>
             </div>
 
-            {/* Card stack */}
-            <div className="relative h-[55vh]">
+            {/* Project cards - stacked and animated */}
+            <div className="relative w-full" style={{ minHeight: "400px" }}>
               {features.map((feature, index) => {
                 const isActive = index === activeIndex;
                 const isPast = index < activeIndex;
+                const isFuture = index > activeIndex;
 
                 return (
-                  <div
+                  <article
                     key={feature.slug}
-                    className="absolute inset-0 transition-all duration-700 ease-out"
+                    className="absolute inset-0 w-full transition-all duration-700 ease-[cubic-bezier(0.4,0,0.2,1)]"
                     style={{
                       transform: isActive
-                        ? "translateX(0%) scale(1)"
+                        ? "translateX(0%)"
                         : isPast
                         ? "translateX(-100%)"
                         : "translateX(100%)",
                       opacity: isActive ? 1 : 0,
                       pointerEvents: isActive ? "auto" : "none",
+                      zIndex: isActive ? 10 : isPast ? 5 : 1,
                     }}
                   >
-                    <Link href={`/blogs/${feature.slug}`} className="block h-full group">
-                      <div className="h-full grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
-                        {/* Left: text */}
-                        <div>
-                          <span className="font-mono text-xs text-muted-foreground mb-4 block">
+                    <Link href={`/blogs/${feature.slug}`} className="block group">
+                      <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+                        {/* Left: text content */}
+                        <div className="space-y-6">
+                          <span className="font-mono text-xs text-muted-foreground block">
                             {feature.number} / {String(features.length).padStart(2, "0")}
                           </span>
-                          <h3 className="text-4xl lg:text-6xl font-display mb-6 group-hover:translate-x-2 transition-transform duration-500 leading-tight">
+                          <h3 className="text-3xl lg:text-5xl font-display leading-tight group-hover:translate-x-2 transition-transform duration-500">
                             {feature.title}
                           </h3>
-                          <p className="text-lg text-muted-foreground leading-relaxed max-w-md">
+                          <p className="text-base lg:text-lg text-muted-foreground leading-relaxed max-w-lg">
                             {feature.description}
                           </p>
-                          <div className="mt-8 inline-flex items-center gap-2 text-sm font-medium group/link">
+                          <div className="inline-flex items-center gap-2 text-sm font-medium group/link pt-2">
                             <span>Read Case Study</span>
                             <ArrowUpRight className="w-4 h-4 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
                           </div>
                         </div>
 
-                        {/* Right: image */}
-                        <div className="relative w-full h-full overflow-hidden rounded-2xl border border-foreground/10 group-hover:border-foreground/30 transition-colors duration-500">
+                        {/* Right: project image */}
+                        <div className="relative w-full aspect-video overflow-hidden rounded-2xl border border-foreground/10 group-hover:border-foreground/30 transition-all duration-500 shadow-xl">
                           <Image
                             src={feature.image}
                             alt={feature.title}
                             fill
                             className="object-cover group-hover:scale-105 transition-transform duration-700"
                             priority={index === 0}
+                            sizes="(max-width: 1024px) 100vw, 50vw"
                           />
                         </div>
                       </div>
                     </Link>
-                  </div>
+                  </article>
                 );
               })}
             </div>
 
-            {/* View all projects CTA */}
-            <div className="mt-8 flex items-center justify-between border-t border-foreground/10 pt-6">
+            {/* Bottom info bar */}
+            <div className="mt-12 lg:mt-16 flex items-center justify-between border-t border-foreground/10 pt-6">
               <span className="font-mono text-xs text-muted-foreground">
                 {activeIndex + 1} of {features.length} featured
               </span>
