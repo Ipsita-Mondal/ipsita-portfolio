@@ -24,6 +24,17 @@ const experiences = [
   },
   {
     number: '02',
+    role: 'AI Workflow Developer',
+    company: 'AvyuktaVerseAi',
+    period: 'Aug 2026 – Nov 2026',
+    highlights: [
+      'Built AI-based automation workflows using Microsoft Power Platform.',
+      'Designed intelligent process flows integrating LLMs with enterprise data sources.',
+      'Delivered end-to-end AI-powered solutions for business process automation.',
+    ],
+  },
+  {
+    number: '03',
     role: 'Full Stack Developer',
     company: 'Kaana AI Technologies',
     period: 'Dec 2025 – June 2026',
@@ -34,7 +45,7 @@ const experiences = [
     ],
   },
   {
-    number: '03',
+    number: '04',
     role: 'Full Stack Developer',
     company: 'Sapphire Broking',
     period: 'Feb 2025 – Oct 2025',
