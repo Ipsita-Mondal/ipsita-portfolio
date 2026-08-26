@@ -45,36 +45,41 @@ export function FeaturesSection() {
       const container = containerRef.current;
       if (!container) return;
 
-      const rect = container.getBoundingClientRect();
+      const containerTop = container.offsetTop;
+      const containerHeight = container.offsetHeight;
+      const scrollY = window.scrollY;
+      const windowHeight = window.innerHeight;
+
+      // How far we've scrolled into the section
+      const scrolledIntoSection = scrollY - containerTop;
       
-      // Section hasn't entered viewport yet
-      if (rect.top > 0) {
+      // Before section enters viewport
+      if (scrolledIntoSection < 0) {
         setActiveIndex(0);
         return;
       }
 
-      // Section has left viewport
-      if (rect.bottom < window.innerHeight) {
+      // Total scrollable height within the section
+      const totalScrollableHeight = containerHeight - windowHeight;
+      
+      // After section exits viewport
+      if (scrolledIntoSection > totalScrollableHeight) {
+        setActiveIndex(features.length - 1);
         return;
       }
 
-      // Calculate which project should be active based on scroll position
-      // Each project gets equal scroll distance
-      const scrolled = Math.abs(rect.top);
-      const totalScrollHeight = rect.height - window.innerHeight;
-      const progress = scrolled / totalScrollHeight;
+      // Calculate progress (0 to 1) through the section
+      const progress = scrolledIntoSection / totalScrollableHeight;
       
-      // Map progress to index (0 to features.length - 1)
-      const newIndex = Math.min(
-        features.length - 1,
-        Math.max(0, Math.floor(progress * features.length))
-      );
+      // Map progress to project index
+      const rawIndex = progress * features.length;
+      const newIndex = Math.floor(Math.min(rawIndex, features.length - 1));
       
-      setActiveIndex(newIndex);
+      setActiveIndex(Math.max(0, newIndex));
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll(); // Initial call
+    handleScroll(); // Run once on mount
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -82,18 +87,18 @@ export function FeaturesSection() {
     <div
       ref={containerRef}
       className="relative"
-      style={{ height: `${(features.length + 0.5) * 100}vh` }}
+      style={{ height: `${features.length * 100}vh` }}
     >
-      {/* Sticky container that holds the content in place */}
-      <div className="sticky top-0 h-screen w-full">
+      {/* Sticky container */}
+      <div className="sticky top-0 h-screen w-full overflow-hidden">
         <section
           id="work"
           aria-label="Featured projects"
-          className="h-full w-full flex items-center justify-center overflow-hidden"
+          className="h-full w-full flex items-center justify-center"
         >
           <div className="max-w-[1400px] mx-auto px-6 lg:px-12 w-full">
             {/* Header */}
-            <div className="mb-12 lg:mb-16">
+            <div className="mb-8 lg:mb-12">
               <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-4">
                 <span className="w-8 h-px bg-foreground/30" />
                 Selected Work
@@ -113,8 +118,13 @@ export function FeaturesSection() {
                       onClick={() => {
                         const container = containerRef.current;
                         if (!container) return;
-                        const sectionHeight = container.offsetHeight - window.innerHeight;
-                        const targetScroll = container.offsetTop + (i / features.length) * sectionHeight;
+                        const containerTop = container.offsetTop;
+                        const containerHeight = container.offsetHeight;
+                        const windowHeight = window.innerHeight;
+                        const scrollableHeight = containerHeight - windowHeight;
+                        
+                        // Calculate target scroll position for this project
+                        const targetScroll = containerTop + (i / features.length) * scrollableHeight;
                         window.scrollTo({ top: targetScroll, behavior: "smooth" });
                       }}
                       className={`rounded-full transition-all duration-300 ${
@@ -130,30 +140,29 @@ export function FeaturesSection() {
               </div>
             </div>
 
-            {/* Project cards - stacked and animated */}
-            <div className="relative w-full" style={{ minHeight: "400px" }}>
+            {/* Project cards container */}
+            <div className="relative w-full h-[450px] lg:h-[500px]">
               {features.map((feature, index) => {
                 const isActive = index === activeIndex;
                 const isPast = index < activeIndex;
-                const isFuture = index > activeIndex;
 
                 return (
                   <article
                     key={feature.slug}
-                    className="absolute inset-0 w-full transition-all duration-700 ease-[cubic-bezier(0.4,0,0.2,1)]"
+                    className="absolute inset-0 w-full transition-all duration-700 ease-out"
                     style={{
                       transform: isActive
                         ? "translateX(0%)"
                         : isPast
-                        ? "translateX(-100%)"
-                        : "translateX(100%)",
+                        ? "translateX(-110%)"
+                        : "translateX(110%)",
                       opacity: isActive ? 1 : 0,
                       pointerEvents: isActive ? "auto" : "none",
-                      zIndex: isActive ? 10 : isPast ? 5 : 1,
+                      zIndex: isActive ? 10 : 1,
                     }}
                   >
-                    <Link href={`/blogs/${feature.slug}`} className="block group">
-                      <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+                    <Link href={`/blogs/${feature.slug}`} className="block h-full group">
+                      <div className="h-full grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
                         {/* Left: text content */}
                         <div className="space-y-6">
                           <span className="font-mono text-xs text-muted-foreground block">
@@ -190,7 +199,7 @@ export function FeaturesSection() {
             </div>
 
             {/* Bottom info bar */}
-            <div className="mt-12 lg:mt-16 flex items-center justify-between border-t border-foreground/10 pt-6">
+            <div className="mt-8 lg:mt-12 flex items-center justify-between border-t border-foreground/10 pt-6">
               <span className="font-mono text-xs text-muted-foreground">
                 {activeIndex + 1} of {features.length} featured
               </span>
