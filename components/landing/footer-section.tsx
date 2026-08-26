@@ -21,7 +21,7 @@ export function FooterSection() {
       <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12">
         {/* Main Footer */}
         <div className="py-16 lg:py-24 flex flex-col items-center text-center">
-          <a href="#" className="flex flex-col items-center gap-4 mb-6">
+          <div className="flex flex-col items-center gap-4 mb-6">
             <Image 
               src="/avi.png" 
               alt="Avi Srivastava" 
@@ -29,26 +29,31 @@ export function FooterSection() {
               height={80} 
               className="rounded-full object-cover border border-foreground/10"
             />
-            <span className="text-3xl font-display mt-2">Avi Srivastava</span>
-          </a>
+            <p className="text-3xl font-display mt-2">Avi Srivastava</p>
+          </div>
 
           <p className="text-xl text-muted-foreground leading-relaxed mb-8 max-w-md">
-            Fullstack developer | Web designer
+            Fullstack developer | AI Engineer
           </p>
 
           {/* Social Links */}
-          <div className="flex gap-6 justify-center">
-            {socialLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className="text-sm text-foreground/70 hover:text-foreground transition-colors flex items-center gap-1 group"
-              >
-                {link.name}
-                <ArrowUpRight className="w-3 h-3 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
-              </a>
-            ))}
-          </div>
+          <nav aria-label="Social media links">
+            <ul className="flex gap-6 justify-center list-none">
+              {socialLinks.map((link) => (
+                <li key={link.name}>
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm text-foreground/70 hover:text-foreground transition-colors flex items-center gap-1 group"
+                  >
+                    {link.name}
+                    <ArrowUpRight className="w-3 h-3 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
 
         {/* Bottom Bar */}
