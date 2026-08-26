@@ -3,6 +3,7 @@ import { FooterSection } from "@/components/landing/footer-section";
 import { blogs, getBlogBySlug } from "@/lib/blogs";
 import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
+import Image from "next/image";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -55,7 +56,7 @@ export default async function BlogDetail({ params }: Props) {
     <div className="min-h-screen bg-background text-foreground selection:bg-foreground selection:text-background">
       <Navigation />
       
-      <main className="pt-32 pb-24 lg:pt-40 lg:pb-32 px-6 lg:px-12 max-w-[800px] mx-auto min-h-screen">
+      <main className="pt-32 pb-24 lg:pt-40 lg:pb-32 px-6 lg:px-12 max-w-[1100px] mx-auto min-h-screen">
         <header className="mb-12 border-b border-foreground/10 pb-12">
           <div className="flex gap-3 mb-8 flex-wrap">
             {blog.tags.map(tag => (
@@ -74,6 +75,17 @@ export default async function BlogDetail({ params }: Props) {
             <span>By Avi Srivastava</span>
             <span>•</span>
             <span>{blog.date}</span>
+          </div>
+
+          {/* Project hero image */}
+          <div className="relative w-full aspect-[16/9] mt-10 overflow-hidden rounded-2xl border border-foreground/10">
+            <Image
+              src={blog.image}
+              alt={blog.title}
+              fill
+              className="object-cover"
+              priority
+            />
           </div>
         </header>
 

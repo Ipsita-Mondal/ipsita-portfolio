@@ -4,6 +4,7 @@ export interface Blog {
   description: string;
   date: string;
   tags: string[];
+  image: string;
   content: string;
 }
 
@@ -14,6 +15,7 @@ export const blogs: Blog[] = [
     description: 'An AI Visibility platform evaluating brand presence across multiple LLMs using configurable buyer-intent prompts.',
     date: 'August 2026',
     tags: ['React', 'Next.js', 'LLMs', 'OpenAI', 'Claude', 'Node.js'],
+    image: '/projects/cyted.jpeg',
     content: `
 ## Introduction
 Cyted is a cutting-edge AI Visibility platform designed to help brands understand their presence across various Large Language Models (LLMs) including OpenAI, Claude, Gemini, Grok, and Mistral.
@@ -37,6 +39,7 @@ The platform offers real-time, actionable metrics for brands to actively manage 
     description: 'A distributed, real-time stock market platform with event-driven trading workflows and low-latency processing.',
     date: 'July 2026',
     tags: ['Go', 'Kafka', 'WebSockets', 'Redis', 'Kubernetes'],
+    image: '/projects/stockflow.jpeg',
     content: `
 ## Introduction
 StockFlow is a cloud-native financial platform engineered for extremely low-latency trading data processing and event-driven workflows.
@@ -59,6 +62,7 @@ By applying advanced data structures and optimized algorithms, StockFlow achieve
     description: 'A production-grade platform with role-based workflows for students, agents, counsellors, and admins.',
     date: 'June 2026',
     tags: ['Next.js', 'PostgreSQL', 'Prisma', 'Docker'],
+    image: '/projects/workpunkt.jpeg',
     content: `
 ## Introduction
 Workpunkt is a comprehensive SaaS solution designed to streamline the management of student applications, bridging the gap between students, agents, and counsellors.
@@ -78,6 +82,7 @@ Workpunkt is currently in production, successfully managing thousands of applica
     description: 'A full-stack web and mobile marketplace enabling secure authentication and real-time interactions.',
     date: 'April 2026',
     tags: ['Next.js', 'React Native', 'Socket.IO', 'Prisma'],
+    image: '/projects/influmojo.jpeg',
     content: `
 ## Introduction
 Influmojo connects brands with influencers through a seamless, cross-platform marketplace available on both web and mobile.
@@ -100,6 +105,7 @@ The platform offers a frictionless experience, significantly boosting successful
     description: 'Production financial applications with high-performance APIs and trading dashboards.',
     date: 'October 2025',
     tags: ['Go', 'TypeScript', 'NSE APIs', 'BSE APIs'],
+    image: '/projects/sapphire.png',
     content: `
 ## Introduction
 During my tenure at Sapphire Broking, I engineered robust financial applications, trading dashboards, and client portals.
@@ -119,6 +125,7 @@ Beyond coding, I mentored junior developers in Next.js and TypeScript, fostering
     description: 'A real-time learning and collaboration platform demonstrating scalable application architecture.',
     date: 'August 2025',
     tags: ['React', 'Socket.IO', 'TailwindCSS'],
+    image: '/projects/delhiwalahalwai.png',
     content: `
 ## Introduction
 StudySync was built to explore and demonstrate the capabilities of real-time application architectures in an educational context.
@@ -138,6 +145,7 @@ This project served as a foundational exploration into real-time state synchroni
     description: 'An AI assistant utilizing RAG capabilities, vector embeddings, and voice interaction for agriculture.',
     date: 'June 2025',
     tags: ['LLMs', 'LangChain', 'RAG', 'Vector Embeddings'],
+    image: '/projects/cyted.jpeg',
     content: `
 ## Introduction
 Vanik was an experimental AI platform designed specifically to assist farmers and agricultural professionals using advanced LLM capabilities.
@@ -156,6 +164,7 @@ The intensive experimentation with vector databases and AI integration in Vanik 
     description: 'A comprehensive healthcare management dashboard for hospital workflows.',
     date: 'March 2025',
     tags: ['Next.js', 'PostgreSQL', 'Node.js'],
+    image: '/projects/workpunkt.jpeg',
     content: `
 ## Introduction
 CityCare is a dedicated platform designed to digitalize and streamline hospital management workflows.
