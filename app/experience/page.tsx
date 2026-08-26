@@ -13,17 +13,6 @@ export const metadata: Metadata = {
 const experiences = [
   {
     number: '01',
-    role: 'SDE Intern',
-    company: 'Business Core Solutions',
-    period: 'July 2026 – Aug 2026',
-    highlights: [
-      'Built Flutter mobile workflows for temporary privileged-access requests.',
-      'Integrated REST APIs for submission, validation, and status tracking.',
-      'Implemented role-based emergency approval flows.',
-    ],
-  },
-  {
-    number: '02',
     role: 'AI Workflow Developer',
     company: 'AvyuktaVerseAi',
     period: 'Aug 2026 – Nov 2026',
@@ -31,6 +20,17 @@ const experiences = [
       'Built AI-based automation workflows using Microsoft Power Platform.',
       'Designed intelligent process flows integrating LLMs with enterprise data sources.',
       'Delivered end-to-end AI-powered solutions for business process automation.',
+    ],
+  },
+  {
+    number: '02',
+    role: 'SDE Intern',
+    company: 'Business Core Solutions',
+    period: 'July 2026 – Aug 2026',
+    highlights: [
+      'Built Flutter mobile workflows for temporary privileged-access requests.',
+      'Integrated REST APIs for submission, validation, and status tracking.',
+      'Implemented role-based emergency approval flows.',
     ],
   },
   {

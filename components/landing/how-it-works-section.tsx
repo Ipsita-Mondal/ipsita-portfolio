@@ -5,18 +5,24 @@ import { useEffect, useRef, useState } from "react";
 const experiences = [
   {
     number: "01",
+    title: "AI Workflow Developer",
+    description: "AvyuktaVerseAi (Aug 2026 - Nov 2026)",
+    code: `Built AI-based automation workflows using Microsoft Power Platform. Designed intelligent process flows integrating LLMs with enterprise data sources. Delivered end-to-end AI-powered solutions for business process automation.`,
+  },
+  {
+    number: "02",
     title: "SDE Intern",
     description: "Business Core Solutions (July 2026 - Aug 2026)",
     code: `Developed Flutter mobile workflows for temporary privileged-access requests. Integrated REST APIs for submission, validation, and status tracking with role-based emergency approval flows.`,
   },
   {
-    number: "02",
+    number: "03",
     title: "Full Stack Developer",
     description: "Kaana AI Technologies (Dec 2025 - June 2026)",
     code: `Architected scalable Brand–Influencer marketplace. Implemented modular backend services with RBAC, integrated Exotel, and designed AI-powered influencer matching. Delivered cross-platform applications in Next.js and React Native.`,
   },
   {
-    number: "03",
+    number: "04",
     title: "Full Stack Developer",
     description: "Sapphire Broking (Feb 2025 - Oct 2025)",
     code: `Integrated NSE and BSE exchange APIs in Go. Built scalable, low-latency backend services for high-frequency trading data workflows. Created high-performance trading dashboards using Next.js and TailwindCSS.`,
@@ -51,7 +57,7 @@ export function HowItWorksSection() {
     <section
       id="experience"
       ref={sectionRef}
-      className="relative py-24 lg:py-32 bg-foreground text-background overflow-hidden"
+      className="relative min-h-screen flex flex-col justify-center bg-foreground text-background overflow-hidden"
     >
       {/* Diagonal lines pattern */}
       <div className="absolute inset-0 opacity-[0.03] pointer-events-none">
@@ -66,7 +72,7 @@ export function HowItWorksSection() {
         }} />
       </div>
 
-      <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12">
+      <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12 py-24 lg:py-32 w-full">
         {/* Header */}
         <div className="mb-16 lg:mb-24">
           <span className="inline-flex items-center gap-3 text-sm font-mono text-background/50 mb-6">
