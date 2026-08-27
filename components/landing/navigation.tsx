@@ -11,6 +11,7 @@ const navLinks = [
   { name: "Experience", href: "/experience" },
   { name: "FAQ", href: "/faq" },
   { name: "Blogs", href: "/blogs" },
+  { name: "Why Avi?", href: "/why-avi" },
 ];
 
 export function Navigation() {
