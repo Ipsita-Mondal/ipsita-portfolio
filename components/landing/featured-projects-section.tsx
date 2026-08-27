@@ -221,7 +221,7 @@ export function FeaturedProjectsSection() {
             href="/work"
             className="inline-flex items-center gap-2 px-8 py-4 bg-foreground text-background font-medium rounded-full hover:bg-foreground/90 transition-all text-sm group"
           >
-            <span>See all {projects.length}+ projects</span>
+            <span>See all + projects</span>
             <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
         </div>
