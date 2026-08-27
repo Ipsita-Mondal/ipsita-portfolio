@@ -1,6 +1,8 @@
 import { Navigation } from "@/components/landing/navigation";
 import { HeroSection } from "@/components/landing/hero-section";
-import { FeaturesSection } from "@/components/landing/features-section";
+// FeaturesSection kept for future use (scroll-triggered sticky version)
+// import { FeaturesSection } from "@/components/landing/features-section";
+import { FeaturedProjectsSection } from "@/components/landing/featured-projects-section";
 import { HowItWorksSection } from "@/components/landing/how-it-works-section";
 import { InfrastructureSection } from "@/components/landing/infrastructure-section";
 import { PricingSection } from "@/components/landing/pricing-section";
@@ -11,7 +13,7 @@ export default function Home() {
     <main className="relative min-h-screen overflow-x-hidden noise-overlay">
       <Navigation />
       <HeroSection />
-      <FeaturesSection />
+      <FeaturedProjectsSection />
       <HowItWorksSection />
       <InfrastructureSection />
       {/* <PricingSection />   */}
