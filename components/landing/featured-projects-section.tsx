@@ -31,10 +31,10 @@ const projects = [
   {
     number: "03",
     title: "Workpunkt — Student SaaS",
-    category: "Full Stack",
+    category: "Technical Leadership",
     description:
-      "Production-grade student management SaaS with role-based workflows for students, agents, and counsellors. Multi-tenant architecture with granular permissions and audit logs.",
-    tags: ["Next.js", "PostgreSQL", "Prisma", "Docker"],
+      "Project lead and engineering manager on a production student management SaaS. Drove architecture decisions, sprint planning, code reviews, and hands-on development across a 2000+ commit codebase.",
+    tags: ["Next.js", "PostgreSQL", "Prisma", "Docker", "Project Lead"],
     image: "/projects/workpunkt.jpeg",
     slug: "workpunkt-saas",
     date: "June 2026",
@@ -221,7 +221,7 @@ export function FeaturedProjectsSection() {
             href="/work"
             className="inline-flex items-center gap-2 px-8 py-4 bg-foreground text-background font-medium rounded-full hover:bg-foreground/90 transition-all text-sm group"
           >
-            <span>See all + projects</span>
+            <span>See all {projects.length}+ projects</span>
             <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
         </div>

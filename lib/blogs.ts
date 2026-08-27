@@ -279,9 +279,9 @@ This project significantly strengthened my understanding of distributed systems,
 
   {
     slug: 'workpunkt-saas',
-    title: 'Workpunkt: Architecting a Production SaaS Platform',
+    title: 'Workpunkt: Leading a Production SaaS Platform from Concept to Scale',
     description:
-      'A production SaaS platform implementing role-based access control, relational data modeling, document workflows, API-driven architecture, and scalable application infrastructure.',
+      'Led the engineering team as project lead and manager on a production student management SaaS — driving architecture decisions, sprint planning, code reviews, and hands-on development across a 2000+ commit repository.',
     date: 'June 2026',
     tags: [
       'Next.js',
@@ -292,103 +292,101 @@ This project significantly strengthened my understanding of distributed systems,
       'Docker',
       'RBAC',
       'SaaS',
-      'Backend Architecture'
+      'Project Management',
+      'Technical Leadership'
     ],
     image: '/projects/workpunkt.jpeg',
     content: `
 ## Overview
 
-Workpunkt is a production SaaS platform designed to manage complex workflows involving students, agents, counsellors, and administrators.
+Workpunkt is a production SaaS platform managing complex workflows for students, agents, counsellors, and administrators across the international education and placement industry.
 
-Unlike a simple CRUD application, the system required different users to interact with the same underlying data while having different permissions, workflows, and responsibilities.
+My role on this project was **Project Lead and Engineering Manager**. I owned the technical direction, coordinated the development team, drove sprint planning and delivery, and also contributed directly to the codebase throughout the product's lifecycle.
 
-## Backend Architecture
+The repository crossed **2,000+ commits** — a reflection of the sustained, team-wide effort involved in shipping and iterating on a real production system.
 
-The backend was designed around a relational data model using PostgreSQL and Prisma.
+## My Role: Lead, Not Just Engineer
 
-The relational nature of the domain made PostgreSQL a strong fit because entities such as:
+This was not a solo build. I led a team of developers, which meant my responsibilities spanned both management and hands-on engineering:
 
-- Students
-- Applications
-- Agents
-- Counsellors
-- Documents
-- Institutions
-- Application states
+- **Architecture decisions** — defining the data model, API contracts, authorization model, and service boundaries for the team to build against
+- **Sprint planning and delivery** — scoping work, assigning tasks, tracking progress, and managing delivery timelines
+- **Code reviews** — reviewing pull requests, maintaining code quality standards, and ensuring consistency across the codebase
+- **Unblocking the team** — jumping into the codebase directly when a feature was blocked, a design decision was unclear, or a deadline was at risk
+- **Stakeholder communication** — translating business requirements into technical scope and keeping non-technical stakeholders informed on progress
 
-have meaningful relationships and consistency requirements.
+Balancing people management with hands-on contribution is a different kind of engineering problem. You have to know when to lead and when to ship.
 
-Prisma provides a type-safe interface between the application layer and database.
+## Technical Scope
 
-## Role-Based Access Control
+The system managed a complex domain with meaningful relationships between:
 
-One of the important architectural problems was authorization.
+- Students and their applications
+- Agents and the students they manage
+- Counsellors and their assigned casework
+- Documents, verification states, and deadlines
+- Institutions and application pipelines
 
-Different roles should not simply receive different frontend interfaces; the backend must enforce authorization independently.
+This was not a simple CRUD application. Every role had different views, permissions, and available actions — and those rules had to be enforced at the backend, not just the UI.
 
-The application therefore treats authorization as a backend concern.
+## Architecture Decisions
 
-A user's role determines which operations they can perform and which resources they can access.
+As lead, I defined the foundational technical decisions the team built on top of:
 
-This prevents the frontend from becoming the only security boundary.
+**PostgreSQL + Prisma** — a relational model was the right fit given the consistency requirements between entities. Prisma gave the team a type-safe, self-documenting interface to the database.
 
-## Workflow Design
+**Role-Based Access Control** — authorization was treated as a backend concern from day one. User roles govern what operations the backend permits, not just what the frontend shows.
 
-Application management involves state transitions rather than independent CRUD operations.
+**Workflow State Machines** — application management is not simple CRUD. Applications move through defined states:
 
-For example:
+**Created → Documents Submitted → Verified → Under Review → Processed**
 
-**Application Created → Documents Submitted → Documents Verified → Application Reviewed → Application Processed**
+The team designed the backend to validate state transitions explicitly, so invalid operations were rejected at the server level.
 
-This type of workflow requires careful validation around state transitions.
+**API-first design** — the frontend consumes a clearly defined API contract. This gave team members working on different parts of the stack the ability to work in parallel without blocking each other.
 
-The backend is responsible for validating whether a requested operation is valid for the current state and user role.
+## Hands-On Engineering Contributions
 
-## Document Workflows
+While managing the team, I also contributed directly to the codebase:
 
-Document handling introduces another set of engineering challenges:
+- Implemented core authorization middleware and role-permission mappings
+- Contributed to the Prisma schema design and migration strategy
+- Built several API route handlers and data access layers
+- Reviewed and refactored frontend components for consistency
+- Debugged production issues and worked on performance bottlenecks
+- Helped implement the document upload and verification workflow
 
-- Uploading files
-- Associating documents with applications
-- Tracking verification state
-- Controlling access
-- Maintaining metadata
-- Supporting administrative workflows
+Staying in the codebase while leading the team kept me grounded in the actual engineering problems the team was facing, and made my technical guidance relevant rather than abstract.
 
-The system separates document metadata and application state from the actual file-handling workflow.
+## What 2000+ Commits Means
 
-## Frontend Engineering
+A 2000+ commit repository is not just a vanity metric. It represents:
 
-The Next.js frontend provides role-specific interfaces while sharing common components and application infrastructure.
+- Continuous iteration across multiple team members
+- Regular code reviews and merge cycles
+- Bug fixes, feature additions, and refactors over time
+- A living codebase that evolved as the product matured
+- A team that was consistently shipping and improving
 
-The UI is designed around workflow efficiency rather than simply exposing database entities.
-
-Different users see the information and actions relevant to their responsibilities.
-
-This required careful coordination between:
-
-**Database Model → API Contract → Authorization → Frontend State → UI**
+Maintaining quality, consistency, and direction across that volume of work is the core challenge of engineering leadership.
 
 ## Production Engineering
 
-Docker-based deployment provides consistency between development and production environments.
+Docker-based deployment gave the team a consistent environment from development through production. The application was also designed with long-term maintainability in mind:
 
-The application was also designed with maintainability in mind:
-
-- Typed APIs
-- Relational schema
-- Modular backend logic
-- Reusable frontend components
+- Typed APIs and typed database access
+- Clear separation of concerns across layers
 - Centralized authorization
-- Clear separation of concerns
+- Reusable frontend components
+- Modular backend logic
 
-## Engineering Takeaway
+## Takeaway
 
-Workpunkt reinforced an important principle of production software:
+Workpunkt was my first significant experience operating at the intersection of **technical ownership and team leadership**.
 
-**A production application is more than a collection of features.**
+Architecting a system is one thing. Architecting a system while coordinating a team, managing delivery, maintaining code quality, and staying hands-on in the codebase is a different challenge entirely.
 
-The difficult part is maintaining consistency between business rules, authorization, data models, APIs, workflows, and user interfaces as the system grows.
+It reinforced something I believe strongly: **the best engineering leaders stay close to the code.** Not to micromanage, but to earn trust, spot problems early, and make better decisions.
 `
   },
 
