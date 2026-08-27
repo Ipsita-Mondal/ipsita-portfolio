@@ -23,9 +23,9 @@ const experiences = [
   },
   {
     number: "04",
-    title: "Full Stack Developer",
+    title: "Lead Frontend → Backend Developer",
     description: "Sapphire Broking (Feb 2025 - Oct 2025)",
-    code: `Integrated NSE and BSE exchange APIs in Go. Built scalable, low-latency backend services for high-frequency trading data workflows. Created high-performance trading dashboards using Next.js and TailwindCSS.`,
+    code: `Joined as Lead Frontend Developer, owning the trading dashboard architecture and mentoring junior developers. Later migrated to the backend team — integrating NSE and BSE exchange APIs in Go and building low-latency backend services for high-frequency trading data workflows.`,
   }
 ];
 
