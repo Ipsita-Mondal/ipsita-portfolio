@@ -11,8 +11,10 @@ export const metadata: Metadata = {
 };
 
 const socialLinks = [
-  { name: 'LinkedIn', href: 'https://www.linkedin.com/in/avi-srivastava26/' },
-  { name: 'Email', href: 'mailto:srivastavaavi26@gmail.com' },
+  { name: 'GitHub', href: 'https://github.com/Ipsita-Mondal-30' },
+  { name: 'LinkedIn', href: 'https://www.linkedin.com/in/ipsita-mondal-865912313/' },
+  { name: 'Codolio', href: 'https://codolio.com/profile/ipsitaa_30' },
+  { name: 'Email', href: 'mailto:ipsitaamondal@gmail.com' },
 ];
 
 export default function ContactPage() {
@@ -37,11 +39,11 @@ export default function ContactPage() {
 
               <div className="space-y-4">
                 <a
-                  href="mailto:srivastavaavi26@gmail.com"
+                  href="mailto:ipsitaamondal@gmail.com"
                   className="inline-flex items-center gap-3 text-foreground hover:text-muted-foreground transition-colors"
                 >
                   <Mail className="w-5 h-5" />
-                  <span className="font-mono text-sm">srivastavaavi26@gmail.com</span>
+                  <span className="font-mono text-sm">ipsitaamondal@gmail.com</span>
                 </a>
                 <div className="flex gap-6 pt-4">
                   {socialLinks.map((link) => (
@@ -61,7 +63,7 @@ export default function ContactPage() {
             </div>
 
             <form
-              action="mailto:srivastavaavi26@gmail.com"
+              action="mailto:ipsitaamondal@gmail.com"
               method="post"
               encType="text/plain"
               className="border border-foreground/10 rounded-3xl p-8 lg:p-10 bg-foreground/[0.02] space-y-6"
