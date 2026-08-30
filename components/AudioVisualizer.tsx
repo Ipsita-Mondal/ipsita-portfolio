@@ -59,7 +59,7 @@ export function AudioVisualizer({
           ref={(el) => {
             barsRef.current[i] = el;
           }}
-          className="music-eq-bar h-full w-0.5 origin-bottom rounded-full bg-current"
+          className="music-eq-bar h-3.5 w-0.5 origin-bottom rounded-full bg-current"
           style={{ transform: "scaleY(0.18)" }}
         />
       ))}

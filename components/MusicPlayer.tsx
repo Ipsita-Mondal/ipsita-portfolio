@@ -19,16 +19,18 @@ function shuffle<T>(list: T[]): T[] {
   return next;
 }
 
+function streamUrl(audio: string) {
+  return `/api/music/stream?src=${encodeURIComponent(audio)}`;
+}
+
 export function MusicPlayer() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const ctxRef = useRef<AudioContext | null>(null);
   const analyserRef = useRef<AnalyserNode | null>(null);
-  const sourceRef = useRef<MediaElementAudioSourceNode | null>(null);
   const fadeRef = useRef<number | null>(null);
   const queueRef = useRef<MusicTrack[]>([]);
   const indexRef = useRef(0);
   const failedRef = useRef<Set<string>>(new Set());
-  const corsRetryRef = useRef(false);
   const volumeRef = useRef(TARGET_VOLUME);
   const playingRef = useRef(false);
 
@@ -42,21 +44,20 @@ export function MusicPlayer() {
     setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
     const audio = new Audio();
-    audio.preload = "metadata";
+    audio.preload = "auto";
     audio.loop = false;
     audio.volume = 0;
-    audio.crossOrigin = "anonymous";
     audioRef.current = audio;
 
     return () => {
       if (fadeRef.current) cancelAnimationFrame(fadeRef.current);
       audio.pause();
-      audio.src = "";
+      audio.removeAttribute("src");
+      audio.load();
       audioRef.current = null;
-      void ctxRef.current?.close();
+      void ctxRef.current?.close().catch(() => undefined);
       ctxRef.current = null;
       analyserRef.current = null;
-      sourceRef.current = null;
     };
   }, []);
 
@@ -89,25 +90,28 @@ export function MusicPlayer() {
       (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!AudioCtx) return null;
 
-    if (!ctxRef.current) {
-      const ctx = new AudioCtx();
-      const node = ctx.createAnalyser();
-      node.fftSize = 256;
-      node.smoothingTimeConstant = 0.82;
-      const source = ctx.createMediaElementSource(audio);
-      source.connect(node);
-      node.connect(ctx.destination);
-      ctxRef.current = ctx;
-      analyserRef.current = node;
-      sourceRef.current = source;
-      setAnalyser(node);
-    }
+    try {
+      if (!ctxRef.current) {
+        const ctx = new AudioCtx();
+        const node = ctx.createAnalyser();
+        node.fftSize = 256;
+        node.smoothingTimeConstant = 0.82;
+        const source = ctx.createMediaElementSource(audio);
+        source.connect(node);
+        node.connect(ctx.destination);
+        ctxRef.current = ctx;
+        analyserRef.current = node;
+        setAnalyser(node);
+      }
 
-    if (ctxRef.current.state === "suspended") {
-      await ctxRef.current.resume();
-    }
+      if (ctxRef.current.state === "suspended") {
+        await ctxRef.current.resume();
+      }
 
-    return analyserRef.current;
+      return analyserRef.current;
+    } catch {
+      return null;
+    }
   }, []);
 
   const loadQueue = useCallback(async () => {
@@ -117,7 +121,7 @@ export function MusicPlayer() {
     }
 
     const response = await fetch("/api/music");
-    const payload = (await response.json()) as { tracks?: MusicTrack[]; error?: string };
+    const payload = (await response.json()) as { tracks?: MusicTrack[] };
     const tracks = shuffle(payload.tracks ?? []).filter((item) => item.audio);
 
     if (!response.ok || tracks.length === 0) {
@@ -138,56 +142,15 @@ export function MusicPlayer() {
       setStatus("loading");
       audio.pause();
       audio.volume = 0;
+      audio.src = streamUrl(next.audio);
 
-      const waitForCanPlay = () =>
-        new Promise<void>((resolve, reject) => {
-          const timeout = window.setTimeout(() => {
-            cleanup();
-            resolve();
-          }, 5000);
-          const onReady = () => {
-            cleanup();
-            resolve();
-          };
-          const onError = () => {
-            cleanup();
-            reject(new Error("load"));
-          };
-          const cleanup = () => {
-            window.clearTimeout(timeout);
-            audio.removeEventListener("canplay", onReady);
-            audio.removeEventListener("error", onError);
-          };
-          audio.addEventListener("canplay", onReady, { once: true });
-          audio.addEventListener("error", onError, { once: true });
-        });
-
-      const attemptPlay = async () => {
-        audio.src = next.audio;
-        audio.load();
-        await waitForCanPlay();
-        await ensureGraph();
+      try {
         await audio.play();
         playingRef.current = true;
         setStatus("playing");
         fadeTo(volumeRef.current);
-      };
-
-      try {
-        await attemptPlay();
+        await ensureGraph();
       } catch {
-        if (!corsRetryRef.current) {
-          corsRetryRef.current = true;
-          audio.crossOrigin = null;
-          setAnalyser(null);
-          try {
-            await attemptPlay();
-            return;
-          } catch {
-            /* fall through */
-          }
-        }
-
         failedRef.current.add(next.id);
         playingRef.current = false;
         throw new Error("playback");
@@ -227,12 +190,12 @@ export function MusicPlayer() {
 
     if (status === "paused" && audio.src) {
       try {
-        await ensureGraph();
         audio.volume = 0;
         await audio.play();
         playingRef.current = true;
         setStatus("playing");
         fadeTo(volumeRef.current);
+        await ensureGraph();
       } catch {
         setStatus("error");
       }
@@ -280,7 +243,7 @@ export function MusicPlayer() {
       const current = queueRef.current[indexRef.current];
       if (current) failedRef.current.add(current.id);
       if (playingRef.current) void playFromQueue(indexRef.current + 1);
-      else setStatus("error");
+      else if (status !== "idle") setStatus("error");
     };
 
     audio.addEventListener("ended", onEnded);
@@ -289,7 +252,7 @@ export function MusicPlayer() {
       audio.removeEventListener("ended", onEnded);
       audio.removeEventListener("error", onError);
     };
-  }, [playFromQueue]);
+  }, [playFromQueue, status]);
 
   const onVolume = (value: number) => {
     const nextVolume = Math.max(0, Math.min(1, value));
@@ -382,7 +345,7 @@ export function MusicPlayer() {
           value={volume}
           aria-label="Volume"
           onChange={(e) => onVolume(Number(e.target.value))}
-          className="music-volume h-1 w-12 cursor-pointer appearance-none rounded-full bg-foreground/15"
+          className="music-volume h-1 w-12 appearance-none rounded-full bg-foreground/15"
         />
       </label>
     </div>
