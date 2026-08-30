@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import type { MusicTrack } from "@/lib/music";
+import { JAMENDO_TRACKS } from "@/lib/jamendo";
 
 type JamendoTrack = {
   id?: string | number;
@@ -17,8 +18,6 @@ type JamendoResponse = {
   headers?: { status?: string; error_message?: string };
   results?: JamendoTrack[];
 };
-
-const JAMENDO_TRACKS = "https://api.jamendo.com/v3.0/tracks/";
 
 function isHttpUrl(value: string) {
   try {
@@ -78,7 +77,7 @@ export async function GET() {
     limit: "20",
     vocalinstrumental: "instrumental",
     fuzzytags: "ambient cinematic electronic experimental",
-    audioformat: "mp32",
+    audioformat: "mp31",
     include: "licenses",
     order: "popularity_week",
   });

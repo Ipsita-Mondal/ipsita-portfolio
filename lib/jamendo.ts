@@ -1,0 +1,92 @@
+import type { NextRequest } from "next/server";
+import { NextResponse } from "next/server";
+
+export const JAMENDO_TRACKS = "https://api.jamendo.com/v3.0/tracks/";
+
+const UPSTREAM_HEADERS = {
+  Accept: "audio/*,*/*",
+  "User-Agent": "Mozilla/5.0 (compatible; PortfolioMusic/1.0)",
+};
+
+export function isJamendoHost(hostname: string) {
+  return hostname === "jamendo.com" || hostname.endsWith(".jamendo.com");
+}
+
+export async function fetchJamendoTrackAudio(
+  id: string,
+  clientId: string
+): Promise<string | null> {
+  for (const audioformat of ["mp31", "mp32"] as const) {
+    const params = new URLSearchParams({
+      client_id: clientId,
+      format: "json",
+      limit: "1",
+      id,
+      audioformat,
+    });
+
+    const response = await fetch(`${JAMENDO_TRACKS}?${params.toString()}`, {
+      headers: { Accept: "application/json" },
+      cache: "no-store",
+    });
+    if (!response.ok) continue;
+
+    const payload = (await response.json()) as {
+      results?: Array<{ audio?: string }>;
+    };
+    const audio = String(payload.results?.[0]?.audio ?? "").trim();
+    if (!audio) continue;
+
+    try {
+      const url = new URL(audio);
+      if (url.protocol === "https:" && isJamendoHost(url.hostname)) {
+        return audio;
+      }
+    } catch {
+      continue;
+    }
+  }
+
+  return null;
+}
+
+export async function proxyJamendoAudio(audioUrl: string, request: NextRequest) {
+  const headers: HeadersInit = { ...UPSTREAM_HEADERS };
+  const range = request.headers.get("range");
+  if (range) headers.Range = range;
+
+  const upstream = await fetch(audioUrl, {
+    headers,
+    cache: "no-store",
+    redirect: "follow",
+  });
+
+  if (!upstream.ok && upstream.status !== 206) {
+    return NextResponse.json({ error: "Stream unavailable." }, { status: 502 });
+  }
+
+  if (!upstream.body) {
+    return NextResponse.json({ error: "Stream unavailable." }, { status: 502 });
+  }
+
+  const contentType = upstream.headers.get("content-type") || "audio/mpeg";
+  const out = new Headers({
+    "Content-Type":
+      contentType.startsWith("audio/") || contentType.includes("mpeg")
+        ? contentType
+        : "audio/mpeg",
+    "Cache-Control": "no-store",
+  });
+
+  const contentLength = upstream.headers.get("content-length");
+  const contentRange = upstream.headers.get("content-range");
+  const acceptRanges = upstream.headers.get("accept-ranges");
+  if (contentLength) out.set("Content-Length", contentLength);
+  if (contentRange) out.set("Content-Range", contentRange);
+  if (acceptRanges) out.set("Accept-Ranges", acceptRanges);
+
+  return new NextResponse(upstream.body, {
+    status: upstream.status,
+    headers: out,
+  });
+}

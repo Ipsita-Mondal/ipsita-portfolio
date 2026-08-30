@@ -19,8 +19,8 @@ function shuffle<T>(list: T[]): T[] {
   return next;
 }
 
-function streamUrl(audio: string) {
-  return `/api/music/stream?src=${encodeURIComponent(audio)}`;
+function streamUrl(id: string) {
+  return `/api/music/stream?id=${encodeURIComponent(id)}`;
 }
 
 export function MusicPlayer() {
@@ -47,6 +47,9 @@ export function MusicPlayer() {
     audio.preload = "auto";
     audio.loop = false;
     audio.volume = 0;
+    audio.crossOrigin = "anonymous";
+    audio.setAttribute("playsinline", "true");
+    audio.setAttribute("webkit-playsinline", "true");
     audioRef.current = audio;
 
     return () => {
@@ -81,14 +84,14 @@ export function MusicPlayer() {
     fadeRef.current = requestAnimationFrame(step);
   }, []);
 
-  const ensureGraph = useCallback(async () => {
+  const armAudio = useCallback(() => {
     const audio = audioRef.current;
-    if (!audio) return null;
+    if (!audio) return;
 
     const AudioCtx =
       window.AudioContext ||
       (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-    if (!AudioCtx) return null;
+    if (!AudioCtx) return;
 
     try {
       if (!ctxRef.current) {
@@ -104,13 +107,11 @@ export function MusicPlayer() {
         setAnalyser(node);
       }
 
-      if (ctxRef.current.state === "suspended") {
-        await ctxRef.current.resume();
+      if (ctxRef.current.state !== "running") {
+        void ctxRef.current.resume();
       }
-
-      return analyserRef.current;
     } catch {
-      return null;
+      // Native element playback still works if the graph cannot attach.
     }
   }, []);
 
