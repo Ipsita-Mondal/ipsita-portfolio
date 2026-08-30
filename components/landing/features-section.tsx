@@ -15,10 +15,10 @@ const features = [
   },
   {
     number: "02",
-    title: "StockFlow",
-    description: "Distributed real-time stock market platform with low-latency workflows • Go, Kafka, WebSockets",
-    image: "/projects/stockflow.jpeg",
-    slug: "stockflow-trading-platform",
+    title: "Talora",
+    description: "AI-assisted HR & recruitment platform — hiring, ATS, payroll & workforce • Next.js, Express, Gemini",
+    image: "/projects/talora.jpg",
+    slug: "talora-hr-platform",
   },
   {
     number: "03",

@@ -6,8 +6,8 @@ import { Navigation } from '@/components/landing/navigation';
 import { FooterSection } from '@/components/landing/footer-section';
 
 export const metadata: Metadata = {
-  title: 'Work & Projects | Avi Srivastava',
-  description: 'Explore selected engineering projects, AI platforms, real-time trading systems, and full-stack applications built by Avi Srivastava.',
+  title: 'Work & Projects | Ipsita Mondal',
+  description: 'Explore selected engineering projects, AI platforms, HR systems, and full-stack applications built by Ipsita Mondal.',
 };
 
 const allProjects = [
@@ -23,14 +23,14 @@ const allProjects = [
     featured: true,
   },
   {
-    slug: 'stockflow-trading-platform',
+    slug: 'talora-hr-platform',
     number: '02',
-    title: 'StockFlow Trading Platform',
-    category: 'High Performance',
-    description: 'A distributed, real-time stock market platform with event-driven trading workflows and low-latency WebSockets.',
-    tags: ['Go', 'Kafka', 'WebSockets', 'Redis', 'Kubernetes'],
-    image: '/projects/stockflow.jpeg',
-    date: 'July 2026',
+    title: 'Talora — AI HR & Recruitment',
+    category: 'Full Stack · AI',
+    description: 'AI-assisted HR and recruitment platform spanning job discovery, ATS analysis, interviews, hiring approval, payroll, OKRs, and project collaboration.',
+    tags: ['Next.js', 'Express', 'MongoDB', 'Gemini', 'Groq', 'Cohere', 'Socket.IO'],
+    image: '/projects/talora.jpg',
+    date: 'August 2026',
     featured: true,
   },
   {
@@ -56,15 +56,16 @@ const allProjects = [
     featured: true,
   },
   {
-    slug: 'sapphire-broking-systems',
+    slug: 'svs-food-platform',
     number: '05',
-    title: 'Sapphire Broking Systems',
-    category: 'Fintech',
-    description: 'Joined as Lead Frontend Developer on production trading dashboards, then migrated to the backend team — building high-performance Go APIs and NSE/BSE exchange integrations.',
-    tags: ['Next.js', 'TypeScript', 'Go', 'NSE APIs', 'BSE APIs', 'Lead Frontend'],
-    image: '/projects/sapphire.png',
-    date: 'October 2025',
+    title: 'SVS Food — Food-Tech Operations',
+    category: 'Food-Tech · Mobile',
+    description: 'Worked on the engineering layer behind a multi-surface food-tech ecosystem. Built ArcFace attendance, DigiLocker verification, WhatsApp messaging, support ticketing, and marketing broadcasts across React Native, Fastify, and GCP.',
+    tags: ['React Native', 'Expo', 'Fastify', 'PostgreSQL', 'Prisma', 'WhatsApp API'],
+    image: '/projects/svsfood.jpg',
+    date: 'August 2026',
     featured: false,
+    href: 'https://svsfood.com/',
   },
   {
     slug: 'studysync-learning',
@@ -202,13 +203,26 @@ export default function WorkPage() {
                     </div>
 
                     {/* Action */}
-                    <Link
-                      href={`/blogs/${project.slug}`}
-                      className="inline-flex items-center gap-2 text-sm font-medium hover:gap-3 transition-all text-foreground group/link"
-                    >
-                      <span>Read Case Study</span>
-                      <ArrowUpRight className="w-4 h-4 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
-                    </Link>
+                    <div className="flex flex-wrap items-center gap-5">
+                      <Link
+                        href={`/blogs/${project.slug}`}
+                        className="inline-flex items-center gap-2 text-sm font-medium hover:gap-3 transition-all text-foreground group/link"
+                      >
+                        <span>Read Case Study</span>
+                        <ArrowUpRight className="w-4 h-4 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
+                      </Link>
+                      {'href' in project && project.href && (
+                        <a
+                          href={project.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                        >
+                          <span>Visit site</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </a>
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>

@@ -10,7 +10,7 @@ const skillCategories = [
   },
   { 
     title: "Backend & Systems", 
-    description: "Node.js, Go, Express, NestJS, Gin, Kafka",
+    description: "Node.js, Express, NestJS,Kafka",
     technologies: ["Node.js", "Go", "Express", "NestJS", "Gin", "Kafka"]
   },
   { 

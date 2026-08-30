@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 export const metadata: Metadata = {
   title: 'Contact',
   description:
-    'Get in touch with Avi Srivastava for full-stack development, product design, and engineering collaborations.',
+    'Get in touch with Ipsita Mondal for full-stack development, product design, and engineering collaborations.',
 };
 
 const socialLinks = [

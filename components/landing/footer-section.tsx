@@ -23,13 +23,13 @@ export function FooterSection() {
         <div className="py-16 lg:py-24 flex flex-col items-center text-center">
           <div className="flex flex-col items-center gap-4 mb-6">
             <Image 
-              src="/avi.png" 
-              alt="Avi Srivastava" 
+              src="/ipsita.jpg" 
+              alt="Ipsita Mondal" 
               width={80} 
               height={80} 
               className="rounded-full object-cover border border-foreground/10"
             />
-            <p className="text-3xl font-display mt-2">Avi Srivastava</p>
+            <p className="text-3xl font-display mt-2">IPSITA MONDAL</p>
           </div>
 
           <p className="text-xl text-muted-foreground leading-relaxed mb-8 max-w-md">
@@ -59,7 +59,7 @@ export function FooterSection() {
         {/* Bottom Bar */}
         <div className="py-8 border-t border-foreground/10 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-sm text-muted-foreground">
-            © 2026 Avi Srivastava. All rights reserved.
+            © 2026 Ipsita Mondal. All rights reserved.
           </p>
 
           <div className="flex items-center gap-4 text-sm text-muted-foreground">

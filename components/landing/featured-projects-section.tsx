@@ -19,14 +19,14 @@ const projects = [
   },
   {
     number: "02",
-    title: "StockFlow — Trading Platform",
-    category: "High Performance",
+    title: "Talora — AI HR & Recruitment Platform",
+    category: "Full Stack · AI",
     description:
-      "A distributed, real-time stock market platform with event-driven trading workflows and low-latency WebSockets. Handles thousands of concurrent price streams with Kafka-backed pub/sub.",
-    tags: ["Go", "Kafka", "WebSockets", "Redis", "Kubernetes"],
-    image: "/projects/stockflow.jpeg",
-    slug: "stockflow-trading-platform",
-    date: "July 2026",
+      "An AI-assisted HR and recruitment platform connecting candidates, HR, employees, and admins across hiring, ATS analysis, interviews, payroll, OKRs, and projects — with multi-provider AI as an intelligence layer.",
+    tags: ["Next.js", "Express", "MongoDB", "Gemini", "Groq", "Socket.IO"],
+    image: "/projects/talora.jpg",
+    slug: "talora-hr-platform",
+    date: "August 2026",
   },
   {
     number: "03",

@@ -3,10 +3,12 @@ import type { Metadata } from 'next'
 import { Instrument_Sans, Instrument_Serif, JetBrains_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { LenisProvider } from '@/components/lenis-provider'
+import { ThemeProvider } from '@/components/theme-provider'
 import './globals.css'
 
 const instrumentSans = Instrument_Sans({ 
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   variable: '--font-instrument'
 });
 
@@ -23,36 +25,49 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Avi Srivastava | Full-Stack Developer & Web Designer',
-    template: '%s | Avi Srivastava'
+    default: 'Ipsita Mondal | Full-Stack Developer & AI Engineer',
+    template: '%s | Ipsita Mondal'
   },
-  description: 'Portfolio of Avi Srivastava, a full-stack developer specializing in scalable web applications, modern UIs, AI integrations, and exceptional digital experiences.',
-  keywords: ['Avi Srivastava', 'Full-Stack Developer', 'Web Designer', 'UX Design', 'Next.js', 'React', 'TypeScript', 'GoLang', 'Portfolio', 'Software Engineer'],
-  authors: [{ name: 'Avi Srivastava' }],
-  creator: 'Avi Srivastava',
-  publisher: 'Avi Srivastava',
-  metadataBase: new URL('https://humble-calendar-990661.framer.app'),
+  description: 'Portfolio of Ipsita Mondal — a full-stack developer and AI engineer specializing in scalable web applications, modern UIs, AI-powered products, and exceptional digital experiences.',
+  keywords: [
+    'Ipsita Mondal',
+    'Full-Stack Developer',
+    'AI Engineer',
+    'Web Designer',
+    'Next.js',
+    'React',
+    'TypeScript',
+    'GoLang',
+    'Portfolio',
+    'Software Engineer',
+    'AI Agents',
+    'AI Automation',
+  ],
+  authors: [{ name: 'Ipsita Mondal' }],
+  creator: 'Ipsita Mondal',
+  publisher: 'Ipsita Mondal',
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://ipsitamondal.dev'),
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://humble-calendar-990661.framer.app',
-    title: 'Avi Srivastava | Full-Stack Developer & Web Designer',
-    description: 'Portfolio of Avi Srivastava, a full-stack developer specializing in scalable web applications and exceptional digital experiences.',
-    siteName: 'Avi Srivastava Portfolio',
+    url: process.env.NEXT_PUBLIC_SITE_URL || 'https://ipsitamondal.dev',
+    title: 'Ipsita Mondal | Full-Stack Developer & AI Engineer',
+    description: 'Portfolio of Ipsita Mondal — a full-stack developer and AI engineer building scalable web applications, AI-powered products, and exceptional digital experiences.',
+    siteName: 'Ipsita Mondal',
     images: [
       {
-        url: '/avi.png',
+        url: '/ipsita.jpg',
         width: 800,
         height: 800,
-        alt: 'Avi Srivastava',
+        alt: 'Ipsita Mondal',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Avi Srivastava | Full-Stack Developer & Web Designer',
-    description: 'Portfolio of Avi Srivastava, a full-stack developer specializing in scalable web applications and exceptional digital experiences.',
-    images: ['/avi.png'],
+    title: 'Ipsita Mondal | Full-Stack Developer & AI Engineer',
+    description: 'Portfolio of Ipsita Mondal — a full-stack developer and AI engineer building scalable web applications, AI-powered products, and exceptional digital experiences.',
+    images: ['/ipsita.jpg'],
   },
   icons: {
     icon: '/favicon.svg',
@@ -78,11 +93,18 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className={`${instrumentSans.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} font-sans antialiased`}>
-        <LenisProvider>
-          {children}
-        </LenisProvider>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="light"
+          enableSystem
+          disableTransitionOnChange={false}
+        >
+          <LenisProvider>
+            {children}
+          </LenisProvider>
+        </ThemeProvider>
         <Analytics />
       </body>
     </html>

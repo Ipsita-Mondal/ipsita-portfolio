@@ -5,6 +5,7 @@ export interface Blog {
   date: string;
   tags: string[];
   image: string;
+  gallery?: string[];
   content: string;
 }
 
@@ -141,139 +142,147 @@ That architecture-first approach is what allows an AI feature to evolve into a p
   },
 
   {
-    slug: 'stockflow-trading-platform',
-    title: 'StockFlow: Designing an Event-Driven Trading Platform',
+    slug: 'talora-hr-platform',
+    title: 'Talora: Building an AI-Assisted HR & Recruitment Platform',
     description:
-      'A distributed trading platform focused on event-driven architecture, real-time market data, asynchronous processing, WebSockets, caching, observability, and horizontally scalable backend services.',
-    date: 'July 2026',
+      'A full-stack HR and workforce platform connecting candidates, HR, employees, and admins — from job discovery and ATS analysis through hiring approval, payroll, OKRs, and realtime project collaboration, with multi-provider AI as an intelligence layer.',
+    date: 'August 2026',
     tags: [
-      'Go',
-      'Node.js',
-      'Apache Kafka',
-      'Redis',
-      'WebSockets',
-      'Kubernetes',
-      'Docker',
-      'AWS',
-      'Prometheus',
-      'Grafana',
-      'OpenTelemetry',
-      'Distributed Systems'
+      'Next.js',
+      'React',
+      'TypeScript',
+      'Express',
+      'MongoDB',
+      'Socket.IO',
+      'Gemini',
+      'Groq',
+      'Cohere',
+      'Google OAuth',
+      'Cloudinary',
+      'AI Engineering'
     ],
-    image: '/projects/stockflow.jpeg',
+    image: '/projects/talora.jpg',
+    gallery: ['/projects/talora.jpg', '/projects/talora-features.jpg'],
     content: `
 ## Overview
 
-StockFlow is a cloud-native trading platform designed around **event-driven architecture and real-time data processing**.
+Talora is a full-stack **AI-assisted human resources, recruitment, and workforce management platform** designed to manage the employee lifecycle from job discovery through hiring, onboarding, payroll, performance, projects, and support.
 
-The project focuses heavily on backend engineering problems involved in financial systems:
+The platform brings four personas into one system:
 
-- High-throughput event ingestion
-- Asynchronous processing
-- Real-time updates
-- Service isolation
-- Horizontal scalability
-- Fault tolerance
-- Observability
+- **Admin** — users, HR verification, jobs, hiring approvals, employees, payroll, projects, and analytics
+- **HR** — recruitment, applications, interviews, employees, payroll, performance, and hiring intelligence
+- **Candidate** — job discovery, applications, resume/ATS analysis, interview prep, and market trends
+- **Employee** — projects, milestones, submissions, OKRs, feedback, payroll, and support
 
-The primary goal was to design the system around independent, scalable services rather than building a single monolithic backend.
+Architecture is intentionally decoupled: a **Next.js frontend on Vercel**, an **Express.js backend on Render**, and **MongoDB Atlas** as the system of record. AI (Gemini, Groq, Cohere) is an intelligence layer — not a dependency for core HR workflows.
 
-## Event-Driven Architecture
+## The Problem
 
-Apache Kafka acts as the backbone for communication between independent services.
+Traditional hiring often spans disconnected tools: job boards, email, resume folders, spreadsheets, interview tools, HR databases, payroll systems, and project trackers.
 
-Instead of tightly coupling services through synchronous HTTP calls for every operation, important domain events can be published to Kafka and consumed independently.
+That fragmentation creates:
 
-Conceptually:
+- Scattered candidate information
+- Manual resume screening at scale
+- Disconnected hiring and onboarding
+- Limited visibility across pipelines and performance
+- Little intelligent assistance beyond storage
 
-**Market Data → Kafka → Processing Services → Storage / Analytics → WebSocket Gateway → Clients**
+## Product Vision
 
-This architecture provides several advantages:
+Talora connects recruitment, hiring, and employee management into one continuous lifecycle:
 
-- Services can scale independently
-- Producers and consumers are decoupled
-- Consumers can process events asynchronously
-- Processing workloads can be distributed
-- Failures can be isolated between services
+**Job → Application → Resume Analysis → Interview → Hire Recommendation → Admin Approval → Employee → Payroll → OKRs → Performance → Projects**
 
-## Backend Engineering with Go
+A recommendation is never equivalent to a hire — only an administrator can approve the final decision, keeping a human boundary between AI-assisted evaluation and employee creation.
 
-Go was selected for backend services where predictable performance, concurrency, and efficient resource usage were important.
+## System Architecture
 
-The backend was designed around:
+| Component | Technology | Deployment |
+| --- | --- | --- |
+| Frontend | Next.js 15, React 19, TypeScript | Vercel |
+| Backend | Node.js, Express 5 | Render |
+| Database | MongoDB Atlas + Mongoose | MongoDB Atlas |
+| Auth | Passport.js, Google OAuth, JWT | Backend |
+| Files | Cloudinary | Cloud |
+| Realtime | Socket.IO | Backend |
+| AI | Gemini, Groq, Cohere | External APIs |
 
-- Concurrent request processing
-- Explicit service boundaries
-- Efficient network communication
-- Structured error handling
-- Stateless service design where possible
+The backend is the API and authorization boundary. The frontend never talks to MongoDB directly.
 
-This also made the system well suited to containerized deployment and horizontal scaling.
+\`\`\`text
+Browser → Vercel (Next.js) → HTTPS → Render (Express)
+                ↓                    ↓
+           Cloudinary / AI      MongoDB Atlas
+\`\`\`
 
-## Real-Time Data Delivery
+## Frontend
 
-Trading applications require information to reach clients quickly.
+Role-specific App Router areas cover admin, HR, candidate, employee, jobs, applications, auth, and role selection. Most dashboards are client components for tables, uploads, auth state, and realtime chat.
 
-WebSockets provide a persistent connection between the backend and clients, allowing the server to push updates rather than requiring clients to continuously poll for changes.
+A centralized Axios layer resolves the API URL, attaches JWTs, handles FormData, cache-busting, and global auth failures — so pages do not reimplement authentication.
 
-This creates a pipeline where processed market events can be transformed into client-facing updates and pushed to connected dashboards.
+## Authentication & Authorization
 
-## Redis
+- **Authentication** — who the user is (Google OAuth + JWT)
+- **Authorization** — what they can do (\`verifyJWT\`, role guards, verified HR checks)
 
-Redis is used as a high-speed data layer for workloads where repeatedly accessing a slower persistent store would introduce unnecessary latency.
+Frontend route protection is UX only; the backend validates every sensitive operation independently.
 
-Caching also helps reduce repeated computation and database access for frequently requested information.
+## Data Model
 
-## Kubernetes & Horizontal Scaling
+Identity is separated from HRIS data:
 
-Services are containerized using Docker and deployed using Kubernetes.
+- **User** — auth, email, platform role, candidate/HR profile
+- **Employee** — employee ID, department, salary, status, skills, performance
 
-The architecture allows individual services to scale based on their workload rather than scaling the entire application together.
+Recruiting flows through **Job → Application → Interview → Hire Approval → Employee**, then into payroll, OKRs, feedback, achievements, support tickets, and projects.
 
-For example, a high-volume market-data consumer can be scaled independently from an API service or WebSocket gateway.
+## AI Architecture
 
-This is one of the major advantages of decomposing a system into independently deployable services.
+AI augments workflows; it does not own them.
 
-## Observability
+| Provider | Responsibility |
+| --- | --- |
+| Google Gemini | Interview questions, HR/employee insights, OKR commentary |
+| Groq | ATS resume analysis |
+| Cohere | Candidate–job matching, embeddings, fallback analysis |
+| AssemblyAI | Interview transcription |
 
-Distributed systems become significantly harder to debug as the number of services increases.
+When a candidate applies, resumes go through Cloudinary → parsing → Groq ATS analysis, with results persisted so HR does not re-run analysis on every view.
 
-StockFlow incorporates an observability stack involving:
+Graceful degradation is required: Gemini down → local question bank; Groq down → Cohere/heuristics; email down → app continues with a logged warning. **AI failure ≠ hiring system failure.**
 
-- Prometheus for metrics
-- Grafana for visualization
-- OpenTelemetry for distributed tracing
+## Realtime Collaboration
 
-The goal is to make system behavior observable across service boundaries rather than relying only on application logs.
+REST covers standard operations. Project chat uses Socket.IO on the same HTTP server, with JWT auth and explicit project access checks before joining rooms.
 
-## Frontend Engineering
+## Payroll & Performance
 
-The frontend provides real-time trading dashboards designed around rapidly changing data.
+Payroll follows controlled transitions: **Create → Pending → Approved → Paid**, with uniqueness on employee + month + year. Performance ties OKRs, feedback, achievements, project contribution, and optional AI insights.
 
-The frontend architecture needs to handle:
+## Hiring Intelligence
 
-- Persistent WebSocket connections
-- Frequent state updates
-- Efficient rendering
-- Large volumes of changing data
-- Clear visualization of market information
+Internal jobs stay separate from external market data. Adzuna feeds market jobs → skill extraction → hiring snapshots → Gemini narratives, so HR and candidates see trends without polluting the internal ATS.
 
-The challenge is balancing real-time updates with rendering efficiency so that frequent backend events do not unnecessarily re-render the entire interface.
+## Engineering Challenges
 
-## System Design Lessons
+- **Cross-origin auth** between Vercel and Render (cookies, SameSite, CORS, OAuth redirects, JWT transport)
+- **OAuth callback** on the backend, then redirect to the frontend with a token
+- **AI provider reliability** with fallbacks
+- **Realtime authorization** — who can join which project room
 
-StockFlow was primarily an exercise in understanding how backend systems behave under distributed workloads.
+## Core Differentiator
 
-The most important lessons were:
+Talora keeps a deterministic HR core (jobs, applications, interviews, approval, employees, payroll, projects) and treats AI as optional intelligence on top. That resilience and human control over high-impact decisions is the architectural point of the product.
 
-- Use asynchronous processing where synchronous communication becomes a bottleneck.
-- Decouple services around domain events.
-- Scale workloads independently.
-- Treat observability as part of the architecture.
-- Use caching strategically rather than indiscriminately.
-- Design real-time systems around event flow rather than request-response alone.
+## Stack Summary
 
-This project significantly strengthened my understanding of distributed systems, backend architecture, concurrency, and production infrastructure.
+**Frontend:** Next.js 15, React 19, TypeScript, Tailwind, Axios, Socket.IO Client, Motion  
+**Backend:** Express 5, Mongoose 8, Passport, JWT, Socket.IO, Multer  
+**AI & Integrations:** Gemini, Groq, Cohere, Adzuna, AssemblyAI, Cloudinary, Gmail SMTP  
+**Deploy:** Vercel, Render, MongoDB Atlas
 `
   },
 
@@ -515,92 +524,166 @@ It reinforced the importance of designing contracts between system components ra
   },
 
   {
-    slug: 'sapphire-broking-systems',
-    title: 'Sapphire Broking: From Lead Frontend Developer to Backend Engineering',
+    slug: 'svs-food-platform',
+    title: 'SVS Food: Building a Connected Food-Tech Ecosystem',
     description:
-      'Joined as Lead Frontend Developer building production trading dashboards and exchange-integrated UIs, then migrated to the backend team — working with Go on high-performance APIs and NSE/BSE integrations.',
-    date: 'October 2025',
+      'SDE internship building the engineering layer behind a multi-surface food-tech ecosystem — ArcFace attendance, DigiLocker verification, WhatsApp Business messaging, support ticketing, and marketing broadcasts across React Native, Fastify, PostgreSQL, and GCP.',
+    date: 'August 2026',
     tags: [
+      'React Native',
+      'Expo',
       'Next.js',
-      'TypeScript',
-      'Go',
-      'NSE APIs',
-      'BSE APIs',
-      'REST APIs',
-      'Financial Systems',
-      'Lead Frontend',
-      'Backend Engineering'
+      'Fastify',
+      'PostgreSQL',
+      'Prisma',
+      'WebSockets',
+      'Docker',
+      'GCP',
+      'ArcFace',
+      'DigiLocker',
+      'WhatsApp Business API',
+      'Swift',
+      'Android Native Modules'
     ],
-    image: '/projects/sapphire.png',
+    image: '/projects/svsfood.jpg',
     content: `
 ## Overview
 
-My tenure at Sapphire Broking had two distinct phases that together gave me one of the most well-rounded engineering experiences of my career.
+**SVS Food** is a growing pure-vegetarian QSR brand with digital ordering across web, mobile, and in-store experiences. Its technology ecosystem includes web ordering, mobile ordering, self-order kiosks, and WhatsApp-based customer interactions.
 
-I **joined as Lead Frontend Developer**, owning the entire frontend layer of a production financial platform. After demonstrating strong technical judgment and a desire to go deeper into the system, I **migrated to the backend team** — picking up Go and working directly on high-performance APIs and exchange integrations.
+During my internship (**SDE Intern · July 2026 – August 2026**), I worked on the engineering systems behind the customer and internal operations layer — from employee attendance and identity verification to customer communication, support, and marketing automation.
 
-This progression — from owning the frontend completely to contributing across the full stack — is something I'm genuinely proud of.
+Live product: [svsfood.com](https://svsfood.com/)
 
-## Phase 1: Lead Frontend Developer
+## The Challenge
 
-As the lead on the frontend team, I owned the end-to-end frontend engineering for Sapphire Broking's trading platform.
+As the food-tech ecosystem expanded across customer applications, employee operations, stores, and communication channels, several workflows needed to work together reliably.
 
-**Responsibilities in this role:**
+The challenge wasn't simply building another food-ordering interface. It was building supporting infrastructure for:
 
-- Setting the frontend architecture — component structure, state management patterns, and API integration conventions the team would follow
-- Building and shipping production trading dashboards using Next.js and TypeScript
-- Implementing pixel-accurate UI from Figma designs while making pragmatic engineering tradeoffs
-- Mentoring junior developers, reviewing their PRs, and helping them develop sound TypeScript and React practices
-- Coordinating closely with backend and product to define API contracts and data shapes
+- Employee attendance and authentication
+- Identity verification
+- Customer communication
+- Support ticket management
+- Marketing broadcasts
+- Cross-platform mobile functionality
+- Internal operational workflows
 
-The frontend engineering challenges in financial applications are different from typical product UIs. Market data changes rapidly, the information density is high, and performance matters — a sluggish dashboard is not just a UX problem, it's a business problem.
+The systems also needed to work across Android and iOS, while integrating with existing backend services.
 
-**Frontend engineering focus:**
+## What I Built
 
-- Reusable, composable React component library
-- Real-time data rendering from WebSocket streams
-- Responsive dashboard layouts with high information density
-- TypeScript-strict codebase with well-defined API types
-- Optimized rendering to handle frequent state updates from live market feeds
-- SEO-engineered public-facing pages that ranked highly on Google for relevant industry searches
+### 01 — Employee Attendance System
 
-Owning the frontend end-to-end taught me what it means to be responsible for a surface — not just implementing features, but maintaining standards, growing the team, and making architectural calls.
+I worked on an employee attendance application designed around face-based authentication using **ArcFace**.
 
-## Phase 2: Backend Migration with Go
+Scope included:
 
-After establishing myself on the frontend, I moved to the backend team — a deliberate decision to deepen my understanding of how the system actually worked beneath the UI.
+- Face-recognition based employee verification
+- Attendance capture
+- Android native-module integration
+- Cross-platform React Native integration
+- iOS implementation using Swift
+- Backend API integration
+- Authentication and verification workflows
 
-This is where I picked up **Go** for production backend engineering.
+The interesting engineering challenge was making native capabilities work consistently across platforms rather than relying entirely on a JavaScript abstraction.
 
-**Backend responsibilities:**
+### 02 — Cross-Platform Native Integration
 
-- Building and optimizing REST APIs consumed by the frontend trading dashboards
-- Integrating with NSE and BSE exchange systems — handling their API contracts, request formats, time-sensitive data, and failure modes
-- Writing performant backend services where response latency and throughput directly impacted trading workflows
-- Collaborating with the existing backend team to maintain consistency across services
+The attendance application required functionality that wasn't fully available through standard React Native APIs.
 
-**Why Go for financial systems:**
+I worked across:
 
-Go's concurrency model, compiled performance, and explicit error handling make it a strong fit for financial backends where predictability matters. A runtime panic in a trading service is not acceptable — Go's design encourages you to handle every failure path explicitly.
+**React Native → Android Native Modules → Swift / iOS**
 
-## Exchange Integrations
+This exposed platform-specific functionality while keeping most of the product experience shared — one product experience, native implementations where platform capabilities required them.
 
-Working with NSE and BSE systems introduced a class of engineering problems different from standard internal APIs:
+### 03 — DigiLocker Identity Verification
 
-- External systems have their own rate limits, retry semantics, and API versioning cycles
-- Time-sensitive data must be handled carefully — stale prices have real consequences
-- Error conditions are more nuanced: a failed request might mean "retry," "pause," or "alert immediately"
-- Data normalization becomes important when the external system's format doesn't match your application's domain model
+I integrated DigiLocker-based identity verification into employee workflows, connecting identity validation with onboarding/authentication rather than treating verification as an isolated process.
 
-Learning to build reliable abstractions over external financial systems was one of the most valuable engineering lessons from this engagement.
+This involved verification workflow integration, API communication, employee identity handling, authentication state, error handling, and connecting verification results to downstream workflows.
 
-## What This Arc Taught Me
+### 04 — WhatsApp Business API
 
-Starting on the frontend and deliberately moving to the backend gave me something most developers take years to develop: **genuine empathy for both sides of the stack**.
+I integrated the WhatsApp Business API into customer communication workflows so interactions could happen on a channel customers already use.
 
-When I'm working on a backend API, I understand the frontend contract it needs to satisfy. When I'm on the frontend, I understand the backend constraints that shape what's possible.
+Supported workflows included customer messages, order-related communication, automated responses, support interactions, and operational notifications — part of a broader communication layer connecting the product with customers.
 
-That full-stack fluency — earned through real production engineering on both sides — is one of the things that makes me a more effective engineer and collaborator on complex projects.
+### 05 — Support Ticketing System
+
+I worked on the support ticketing workflow so customer issues could move through a structured path:
+
+**Customer → Issue → Ticket → Support workflow → Resolution**
+
+This gave the operational team an organized way to manage and follow up on customer problems.
+
+### 06 — Marketing Broadcasts
+
+I implemented marketing broadcast functionality so campaigns and promotions could move from manually managed outreach toward a more structured, scalable digital workflow.
+
+## Engineering Stack
+
+**Frontend / Mobile:** React Native · Expo · Next.js  
+**Backend:** Fastify · REST APIs · WebSockets  
+**Data:** PostgreSQL · Prisma  
+**Infrastructure:** Docker · Google Cloud Platform  
+**Integrations:** ArcFace · DigiLocker · WhatsApp Business API  
+**Native:** Android Native Modules · Swift / iOS
+
+## Architecture
+
+A simplified view of the systems I worked across:
+
+\`\`\`text
+                    SVS FOOD ECOSYSTEM
+                           │
+          ┌────────────────┼────────────────┐
+          │                │                │
+      Customer          Employee         Operations
+       Systems           Systems           Systems
+          │                │                │
+     Web / App         Attendance         Support
+     Ordering             App             Tickets
+          │                │                │
+          │          ArcFace +             │
+          │       DigiLocker              │
+          └────────────────┼────────────────┘
+                           │
+                    Fastify APIs
+                           │
+                    PostgreSQL
+                           │
+                    GCP + Docker
+\`\`\`
+
+## My Role
+
+I wasn't working on one isolated feature. I contributed across mobile, backend, integrations, and deployment:
+
+- Designing and implementing product workflows
+- Building React Native interfaces
+- Integrating native Android functionality
+- Implementing iOS functionality in Swift
+- Connecting frontend applications to backend APIs
+- Integrating third-party services
+- Debugging cross-platform issues
+- Working with PostgreSQL, Prisma, and WebSockets
+- Building and debugging production builds
+- Working with Docker and GCP deployment workflows
+
+## Engineering Takeaway
+
+The most important lesson from SVS Food was that a real production product is rarely one application.
+
+The customer sees a food-ordering experience. Behind it are multiple systems:
+
+**Ordering → Payments → Delivery → Customer communication → Support → Marketing → Employee operations → Store operations**
+
+The internship gave me experience working on those interconnected systems rather than building isolated CRUD applications.
+
+SVS Food currently reports **60K+ customers** and three locations, while its technology arm describes a broader proprietary ecosystem spanning kiosks, mobile, web ordering, and WhatsApp AI.
 `
   },
 

@@ -7,7 +7,7 @@ import { FooterSection } from '@/components/landing/footer-section';
 export const metadata: Metadata = {
   title: 'Experience',
   description:
-    'Work experience of Avi Srivastava — full-stack roles across AI platforms, fintech trading systems, and production SaaS.',
+    'Work experience of Ipsita Mondal — full-stack roles across AI platforms, food-tech systems, and production SaaS.',
 };
 
 const experiences = [
@@ -46,13 +46,13 @@ const experiences = [
   },
   {
     number: '04',
-    role: 'Full Stack Developer',
-    company: 'Sapphire Broking',
-    period: 'Feb 2025 – Oct 2025',
+    role: 'SDE Intern',
+    company: 'SVS Food',
+    period: 'July 2026 – August 2026',
     highlights: [
-      'Integrated NSE and BSE exchange APIs in Go.',
-      'Built low-latency backend services for high-frequency trading data.',
-      'Created high-performance trading dashboards with Next.js and TailwindCSS.',
+      'Built an ArcFace-powered employee attendance system with React Native, Android native modules, and Swift/iOS.',
+      'Integrated DigiLocker identity verification into employee onboarding and authentication workflows.',
+      'Implemented WhatsApp Business messaging, support ticketing, and marketing broadcasts across Fastify, PostgreSQL, and GCP.',
     ],
   },
 ];

@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props) {
       description: blog.description,
       type: "article",
       publishedTime: blog.date,
-      authors: ["Avi Srivastava"],
+      authors: ["Ipsita Mondal"],
     },
     twitter: {
       card: "summary_large_image",
@@ -72,7 +72,7 @@ export default async function BlogDetail({ params }: Props) {
             {blog.description}
           </p>
           <div className="text-sm font-mono text-muted-foreground flex items-center gap-4">
-            <span>By Avi Srivastava</span>
+            <span>By Ipsita Mondal</span>
             <span>•</span>
             <span>{blog.date}</span>
           </div>
@@ -83,10 +83,28 @@ export default async function BlogDetail({ params }: Props) {
               src={blog.image}
               alt={blog.title}
               fill
-              className="object-cover"
+              className="object-cover object-top"
               priority
             />
           </div>
+
+          {blog.gallery && blog.gallery.length > 1 && (
+            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+              {blog.gallery.slice(1).map((src) => (
+                <div
+                  key={src}
+                  className="relative w-full aspect-[16/10] overflow-hidden rounded-2xl border border-foreground/10"
+                >
+                  <Image
+                    src={src}
+                    alt={`${blog.title} — additional view`}
+                    fill
+                    className="object-cover object-top"
+                  />
+                </div>
+              ))}
+            </div>
+          )}
         </header>
 
         <article className="prose prose-lg dark:prose-invert prose-headings:font-display max-w-none">

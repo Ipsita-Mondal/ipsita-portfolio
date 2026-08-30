@@ -6,31 +6,29 @@ import { Navigation } from '@/components/landing/navigation';
 import { FooterSection } from '@/components/landing/footer-section';
 
 export const metadata: Metadata = {
-  title: 'Why Hire Avi Over Upwork, Fiverr & Freelancers | Avi Srivastava',
+  title: 'Why Hire Ipsita Over Upwork, Fiverr & Freelancers | Ipsita Mondal',
   description:
-    'Why Avi Srivastava is better than hiring freelancers from Upwork, Fiverr, Toptal, or Freelancer.com. Direct access, no platform fees, senior full-stack engineering, and faster delivery.',
+    'Why Ipsita Mondal is better than hiring freelancers from Upwork, Fiverr, Toptal, or Freelancer.com. Direct access, no platform fees, senior full-stack engineering, and faster delivery.',
   keywords: [
     'hire developer instead of Upwork',
     'better than Upwork freelancer',
     'alternative to Fiverr developer',
     'Toptal alternative',
     'hire full-stack developer directly',
-    'Avi Srivastava vs Upwork',
-    'Avi Srivastava vs Fiverr',
-    'Avi vs freelancers',
+    'Ipsita Mondal vs Upwork',
+    'Ipsita Mondal vs Fiverr',
+    'Ipsita vs freelancers',
     'best freelance developer alternative',
     'hire React Next.js developer',
     'senior developer without Upwork',
   ],
   openGraph: {
-    title: 'Why Hire Avi Over Upwork, Fiverr & Freelancers',
+    title: 'Why Hire Ipsita Over Upwork, Fiverr & Freelancers',
     description:
-      'Skip the platform fees, the bidding wars, and the uncertainty. Work directly with Avi — a senior full-stack engineer who ships production-grade code on time.',
+      'Skip the platform fees, the bidding wars, and the uncertainty. Work directly with Ipsita — a senior full-stack engineer who ships production-grade code on time.',
     type: 'website',
   },
 };
-
-// ─── Data ──────────────────────────────────────────────────────────────────────
 
 const comparisons = [
   {
@@ -44,7 +42,7 @@ const comparisons = [
       'Time-zone mismatch and communication delays',
       'Hidden service fees on both sides',
     ],
-    avi_wins: [
+    ipsita_wins: [
       '0% platform markup — you pay only for the work',
       'Direct Slack / email access, async-first',
       'Long-term accountability — I ship and maintain',
@@ -63,7 +61,7 @@ const comparisons = [
       'Copy-paste code with no regard for maintainability',
       'Cookie-cutter solutions that don\'t scale',
     ],
-    avi_wins: [
+    ipsita_wins: [
       'Deep system design from day one',
       'Clean, documented, production-grade code',
       'Requirements discovery built into every engagement',
@@ -82,10 +80,10 @@ const comparisons = [
       'Designed for enterprises, not fast-moving startups',
       'Contracts lock you in before you see the work',
     ],
-    avi_wins: [
+    ipsita_wins: [
       'Senior-level engineering without the enterprise price',
       'Start within days, not weeks',
-      'You work with Avi directly — always',
+      'You work with Ipsita directly — always',
       'Startup-native, moves at startup speed',
       'Flexible engagement — weekly, milestone, or retainer',
     ],
@@ -101,7 +99,7 @@ const comparisons = [
       'Milestone releases held hostage by platform policies',
       'Developers juggling 10+ projects simultaneously',
     ],
-    avi_wins: [
+    ipsita_wins: [
       'Focused engagement — your project is the priority',
       'Verified track record with real production systems',
       'Direct payment, no disputes or platform middlemen',
@@ -120,7 +118,7 @@ const comparisons = [
       'Risk of someone who\'s great at side projects, not products',
       'Zero accountability structure',
     ],
-    avi_wins: [
+    ipsita_wins: [
       'Clear pricing, availability, and engagement models',
       'Commercial production experience across 8+ shipped products',
       'Structured scoping call → proposal → delivery',
@@ -176,16 +174,12 @@ const stats = [
   { value: '4+', label: 'Years engineering experience' },
 ];
 
-// ─── Page ──────────────────────────────────────────────────────────────────────
-
-export default function WhyAviPage() {
+export default function WhyIpsitaPage() {
   return (
     <main className="relative min-h-screen bg-background text-foreground noise-overlay">
       <Navigation />
 
-      {/* ── Hero ── */}
       <section className="relative pt-36 lg:pt-48 pb-20 border-b border-foreground/10 overflow-hidden">
-        {/* Grid backdrop */}
         <div className="absolute inset-0 pointer-events-none opacity-20">
           {[...Array(8)].map((_, i) => (
             <div key={`h-${i}`} className="absolute h-px bg-foreground/20" style={{ top: `${12.5 * (i + 1)}%`, left: 0, right: 0 }} />
@@ -198,11 +192,11 @@ export default function WhyAviPage() {
         <div className="relative max-w-[1400px] mx-auto px-6 lg:px-12">
           <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-8">
             <span className="w-8 h-px bg-foreground/30" />
-            AviCodes vs The Rest
+            Direct vs The Rest
           </span>
 
           <h1 className="text-[clamp(2.4rem,7vw,5.5rem)] font-display leading-[1.0] tracking-tight mb-8 max-w-4xl">
-            Why hire Avi instead of a
+            Why hire Ipsita instead of a
             <br />
             <span className="text-muted-foreground">freelancer from Upwork or Fiverr?</span>
           </h1>
@@ -213,7 +207,6 @@ export default function WhyAviPage() {
             Better quality, better communication, better outcomes, and no platform taking a cut.
           </p>
 
-          {/* Stats */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 pt-12 border-t border-foreground/10">
             {stats.map((stat) => (
               <div key={stat.label}>
@@ -225,7 +218,6 @@ export default function WhyAviPage() {
         </div>
       </section>
 
-      {/* ── Why Avi is better — differentiators ── */}
       <section className="py-20 lg:py-32 border-b border-foreground/10">
         <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
           <div className="mb-16">
@@ -234,7 +226,7 @@ export default function WhyAviPage() {
               The difference
             </span>
             <h2 className="text-4xl lg:text-6xl font-display tracking-tight">
-              What makes Avi
+              What makes Ipsita
               <br />
               <span className="text-muted-foreground">stand apart</span>
             </h2>
@@ -260,7 +252,6 @@ export default function WhyAviPage() {
         </div>
       </section>
 
-      {/* ── Head-to-head comparisons ── */}
       <section className="py-20 lg:py-32 border-b border-foreground/10">
         <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
           <div className="mb-16">
@@ -269,7 +260,7 @@ export default function WhyAviPage() {
               Head to head
             </span>
             <h2 className="text-4xl lg:text-6xl font-display tracking-tight">
-              Avi vs the platforms
+              Ipsita vs the platforms
             </h2>
           </div>
 
@@ -279,13 +270,12 @@ export default function WhyAviPage() {
                 key={c.platform}
                 className="border border-foreground/10 rounded-3xl overflow-hidden"
               >
-                {/* Header */}
                 <div className="px-8 py-6 bg-foreground/[0.02] border-b border-foreground/10 flex items-center justify-between flex-wrap gap-4">
                   <div className="flex items-center gap-4">
                     <span className="text-2xl">{c.icon}</span>
                     <div>
                       <h3 className="text-2xl font-display">
-                        Avi vs <span className="text-muted-foreground">{c.platform}</span>
+                        Ipsita vs <span className="text-muted-foreground">{c.platform}</span>
                       </h3>
                       <p className="text-sm text-muted-foreground mt-0.5">{c.tagline}</p>
                     </div>
@@ -295,9 +285,7 @@ export default function WhyAviPage() {
                   </span>
                 </div>
 
-                {/* Grid */}
                 <div className="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-foreground/10">
-                  {/* Pain points col */}
                   <div className="p-8">
                     <p className="text-xs font-mono text-muted-foreground uppercase tracking-widest mb-6 flex items-center gap-2">
                       <X className="w-3.5 h-3.5 text-destructive-foreground opacity-60" />
@@ -313,14 +301,13 @@ export default function WhyAviPage() {
                     </ul>
                   </div>
 
-                  {/* Avi wins col */}
                   <div className="p-8 bg-foreground/[0.015]">
                     <p className="text-xs font-mono text-muted-foreground uppercase tracking-widest mb-6 flex items-center gap-2">
                       <Check className="w-3.5 h-3.5" />
-                      Working with Avi
+                      Working with Ipsita
                     </p>
                     <ul className="space-y-4">
-                      {c.avi_wins.map((win) => (
+                      {c.ipsita_wins.map((win) => (
                         <li key={win} className="flex items-start gap-3 text-sm">
                           <Check className="w-4 h-4 mt-0.5 shrink-0 text-foreground" />
                           {win}
@@ -335,7 +322,6 @@ export default function WhyAviPage() {
         </div>
       </section>
 
-      {/* ── Long-form SEO copy ── */}
       <section className="py-20 lg:py-32 border-b border-foreground/10">
         <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
           <div className="grid lg:grid-cols-[1fr_2fr] gap-16 lg:gap-24">
@@ -345,44 +331,44 @@ export default function WhyAviPage() {
                 The honest take
               </span>
               <h2 className="text-3xl lg:text-5xl font-display tracking-tight lg:sticky lg:top-32">
-                Why Avi is better than most
+                Why Ipsita is better than most
                 <span className="text-muted-foreground"> freelancers online</span>
               </h2>
             </div>
 
             <div className="prose prose-neutral max-w-none text-muted-foreground leading-relaxed space-y-8 [&_strong]:text-foreground [&_strong]:font-semibold">
               <p>
-                Let's be direct: <strong>Avi is better than the average freelancer you'll find on Upwork or Fiverr</strong> —
+                Let&apos;s be direct: <strong>Ipsita is better than the average freelancer you&apos;ll find on Upwork or Fiverr</strong> —
                 not because of ego, but because of structure, experience, and accountability. The platforms themselves
-                aren't the problem. The race-to-the-bottom dynamics they create are.
+                aren&apos;t the problem. The race-to-the-bottom dynamics they create are.
               </p>
               <p>
                 When you post a project on Upwork, you get 40 proposals in 24 hours. Developers from low-cost regions
-                underbid to win, then under-deliver because the economics don't support quality work. You spend more
-                time managing the engagement than you save. <strong>Avi charges fairly, delivers reliably, and doesn't
+                underbid to win, then under-deliver because the economics don&apos;t support quality work. You spend more
+                time managing the engagement than you save. <strong>Ipsita charges fairly, delivers reliably, and doesn&apos;t
                 disappear after the contract closes.</strong>
               </p>
               <p>
                 Fiverr is even more extreme. Gig workers are optimised for repeat 5-star reviews, not for shipping
-                systems that survive production traffic. A $200 gig might get you a working prototype, but it won't
+                systems that survive production traffic. A $200 gig might get you a working prototype, but it won&apos;t
                 get you clean architecture, test coverage, or code that a second developer can maintain.{' '}
-                <strong>Avi builds things that are meant to last.</strong>
+                <strong>Ipsita builds things that are meant to last.</strong>
               </p>
               <p>
-                Toptal is genuinely elite — but it's priced for enterprises that can afford six-figure engagements
-                and multi-week onboarding processes. If you're a startup or a growth-stage company, you need
+                Toptal is genuinely elite — but it&apos;s priced for enterprises that can afford six-figure engagements
+                and multi-week onboarding processes. If you&apos;re a startup or a growth-stage company, you need
                 <strong> senior engineering quality at startup pricing</strong>, with a developer who can move as fast
-                as you do. That's exactly where Avi operates.
+                as you do. That&apos;s exactly where Ipsita operates.
               </p>
               <p>
                 Freelancer.com and GitHub profiles are essentially cold outreach. You have no accountability
-                structure, no formal scoping process, and no guarantee that the person you're talking to
-                has shipped anything comparable to what you need. <strong>Avi has built and shipped 8+ production
+                structure, no formal scoping process, and no guarantee that the person you&apos;re talking to
+                has shipped anything comparable to what you need. <strong>Ipsita has built and shipped 8+ production
                 systems</strong> — AI platforms, distributed trading infrastructure, SaaS applications, and
                 real-time marketplaces — all available to review.
               </p>
               <p>
-                The single biggest advantage of working directly with Avi rather than through any platform:
+                The single biggest advantage of working directly with Ipsita rather than through any platform:
                 <strong> you talk to the engineer, every time.</strong> No account manager filtering your feedback.
                 No project coordinator adding latency to decisions. Direct communication means faster iteration,
                 better context retention, and a product that actually reflects what you want.
@@ -392,7 +378,6 @@ export default function WhyAviPage() {
         </div>
       </section>
 
-      {/* ── Social proof / projects ── */}
       <section className="py-20 lg:py-32 border-b border-foreground/10 bg-foreground/[0.015]">
         <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
           <div className="text-center mb-16">
@@ -411,10 +396,10 @@ export default function WhyAviPage() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
               { title: 'Cyted — AI Visibility Platform', category: 'AI & LLMs', slug: 'cyted-ai-visibility', img: '/projects/cyted.jpeg' },
-              { title: 'StockFlow — Trading Platform', category: 'High Performance', slug: 'stockflow-trading-platform', img: '/projects/stockflow.jpeg' },
+              { title: 'Talora — AI HR & Recruitment', category: 'Full Stack · AI', slug: 'talora-hr-platform', img: '/projects/talora.jpg' },
               { title: 'Workpunkt — Student SaaS', category: 'Full Stack', slug: 'workpunkt-saas', img: '/projects/workpunkt.jpeg' },
               { title: 'Influmojo — Creator Marketplace', category: 'Mobile & Web', slug: 'influmojo-marketplace', img: '/projects/influmojo.jpeg' },
-              { title: 'Sapphire Broking Systems', category: 'Fintech', slug: 'sapphire-broking-systems', img: '/projects/sapphire.png' },
+              { title: 'SVS Food — Food-Tech Operations', category: 'Food-Tech · Mobile', slug: 'svs-food-platform', img: '/projects/svsfood.jpg' },
               { title: 'Vanik Agricultural AI', category: 'AI & LLMs', slug: 'vanik-ai', img: '/projects/cyted.jpeg' },
             ].map((project) => (
               <Link
@@ -453,7 +438,6 @@ export default function WhyAviPage() {
         </div>
       </section>
 
-      {/* ── CTA ── */}
       <section className="py-24 lg:py-36">
         <div className="max-w-[1400px] mx-auto px-6 lg:px-12 text-center">
           <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-8">
@@ -461,7 +445,7 @@ export default function WhyAviPage() {
             Ready to skip the platforms?
           </span>
           <h2 className="text-4xl lg:text-6xl font-display tracking-tight mb-6">
-            Let's build something
+            Let&apos;s build something
             <br />
             <span className="text-muted-foreground">worth shipping.</span>
           </h2>

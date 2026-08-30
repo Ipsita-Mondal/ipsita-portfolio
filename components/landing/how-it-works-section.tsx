@@ -23,9 +23,9 @@ const experiences = [
   },
   {
     number: "04",
-    title: "Lead Frontend → Backend Developer",
-    description: "Sapphire Broking (Feb 2025 - Oct 2025)",
-    code: `Joined as Lead Frontend Developer, owning the trading dashboard architecture and mentoring junior developers. Later migrated to the backend team — integrating NSE and BSE exchange APIs in Go and building low-latency backend services for high-frequency trading data workflows.`,
+    title: "SDE Intern",
+    description: "SVS Food (July 2026 - August 2026)",
+    code: `Built ArcFace-powered employee attendance across React Native, Android native modules, and Swift/iOS. Integrated DigiLocker identity verification, WhatsApp Business messaging, support ticketing, and marketing broadcasts across Fastify, PostgreSQL, Prisma, Docker and GCP.`,
   }
 ];
 

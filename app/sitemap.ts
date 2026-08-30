@@ -42,7 +42,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/why-avi`,
+      url: `${baseUrl}/why-ipsita`,
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.9,
@@ -53,7 +53,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     'workpunkt-saas',
     'cyted-ai-visibility',
     'influmojo-marketplace',
-    'sapphire-broking-systems',
+    'svs-food-platform',
   ])
 
   const blogRoutes: MetadataRoute.Sitemap = blogs.map((blog) => ({

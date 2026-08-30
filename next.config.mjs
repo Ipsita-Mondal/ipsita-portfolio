@@ -6,6 +6,15 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  async redirects() {
+    return [
+      {
+        source: '/why-avi',
+        destination: '/why-ipsita',
+        permanent: true,
+      },
+    ];
+  },
 }
 
 export default nextConfig
