@@ -654,6 +654,33 @@
     background: rgb(160, 120, 255);
   }
 
+  .music-eq-bar {
+    transform-origin: bottom;
+  }
+
+  .music-eq--live .music-eq-bar {
+    animation: music-eq-pulse var(--eq-duration, 0.7s) ease-in-out var(--eq-delay, 0s) infinite;
+  }
+
+  @keyframes music-eq-pulse {
+    0%,
+    100% {
+      transform: scaleY(0.22);
+    }
+    35% {
+      transform: scaleY(0.95);
+    }
+    60% {
+      transform: scaleY(0.45);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .music-eq--live .music-eq-bar {
+      animation: none;
+    }
+  }
+
   /* —— Status / What Where Who —— */
   .status-section {
     background: #060508;

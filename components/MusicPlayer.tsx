@@ -7,8 +7,11 @@ import type { MusicTrack } from "@/lib/music";
 
 type PlayerStatus = "idle" | "loading" | "playing" | "paused" | "error";
 
-const TARGET_VOLUME = 0.25;
+const TARGET_VOLUME = 0.4;
+const CACHE_MS = 45_000;
+
 let tracksCache: MusicTrack[] | null = null;
+let tracksCachedAt = 0;
 
 function shuffle<T>(list: T[]): T[] {
   const next = [...list];
@@ -19,14 +22,8 @@ function shuffle<T>(list: T[]): T[] {
   return next;
 }
 
-function streamUrl(id: string) {
-  return `/api/music/stream?id=${encodeURIComponent(id)}`;
-}
-
 export function MusicPlayer() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const ctxRef = useRef<AudioContext | null>(null);
-  const analyserRef = useRef<AnalyserNode | null>(null);
   const fadeRef = useRef<number | null>(null);
   const queueRef = useRef<MusicTrack[]>([]);
   const indexRef = useRef(0);
@@ -36,7 +33,6 @@ export function MusicPlayer() {
 
   const [status, setStatus] = useState<PlayerStatus>("idle");
   const [track, setTrack] = useState<MusicTrack | null>(null);
-  const [analyser, setAnalyser] = useState<AnalyserNode | null>(null);
   const [volume, setVolume] = useState(TARGET_VOLUME);
   const [reducedMotion, setReducedMotion] = useState(false);
 
@@ -44,10 +40,9 @@ export function MusicPlayer() {
     setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
     const audio = new Audio();
-    audio.preload = "auto";
+    audio.preload = "none";
     audio.loop = false;
     audio.volume = 0;
-    audio.crossOrigin = "anonymous";
     audio.setAttribute("playsinline", "true");
     audio.setAttribute("webkit-playsinline", "true");
     audioRef.current = audio;
@@ -58,9 +53,6 @@ export function MusicPlayer() {
       audio.removeAttribute("src");
       audio.load();
       audioRef.current = null;
-      void ctxRef.current?.close().catch(() => undefined);
-      ctxRef.current = null;
-      analyserRef.current = null;
     };
   }, []);
 
@@ -84,52 +76,28 @@ export function MusicPlayer() {
     fadeRef.current = requestAnimationFrame(step);
   }, []);
 
-  const armAudio = useCallback(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
+  const loadQueue = useCallback(async (force = false) => {
+    const fresh =
+      tracksCache &&
+      tracksCache.length > 0 &&
+      Date.now() - tracksCachedAt < CACHE_MS &&
+      !force;
 
-    const AudioCtx =
-      window.AudioContext ||
-      (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-    if (!AudioCtx) return;
-
-    try {
-      if (!ctxRef.current) {
-        const ctx = new AudioCtx();
-        const node = ctx.createAnalyser();
-        node.fftSize = 256;
-        node.smoothingTimeConstant = 0.82;
-        const source = ctx.createMediaElementSource(audio);
-        source.connect(node);
-        node.connect(ctx.destination);
-        ctxRef.current = ctx;
-        analyserRef.current = node;
-        setAnalyser(node);
-      }
-
-      if (ctxRef.current.state !== "running") {
-        void ctxRef.current.resume();
-      }
-    } catch {
-      // Native element playback still works if the graph cannot attach.
-    }
-  }, []);
-
-  const loadQueue = useCallback(async () => {
-    if (tracksCache && tracksCache.length > 0) {
-      queueRef.current = tracksCache;
-      return tracksCache;
+    if (fresh) {
+      queueRef.current = tracksCache!;
+      return tracksCache!;
     }
 
-    const response = await fetch("/api/music");
+    const response = await fetch("/api/music", { cache: "no-store" });
     const payload = (await response.json()) as { tracks?: MusicTrack[] };
-    const tracks = shuffle(payload.tracks ?? []).filter((item) => item.id);
+    const tracks = shuffle(payload.tracks ?? []).filter((item) => item.id && item.audio);
 
     if (!response.ok || tracks.length === 0) {
       throw new Error("unavailable");
     }
 
     tracksCache = tracks;
+    tracksCachedAt = Date.now();
     queueRef.current = tracks;
     return tracks;
   }, []);
@@ -143,13 +111,12 @@ export function MusicPlayer() {
       setStatus("loading");
       audio.pause();
       audio.volume = 0;
-      audio.src = streamUrl(next.id);
+      // Play Jamendo CDN directly — browser can stream it; a Node proxy + Web Audio
+      // graph was silencing playback (CORS / expired signed URLs / muted MediaElementSource).
+      audio.src = next.audio;
       audio.load();
 
       try {
-        if (ctxRef.current?.state === "suspended") {
-          await ctxRef.current.resume();
-        }
         await audio.play();
         playingRef.current = true;
         setStatus("playing");
@@ -182,10 +149,29 @@ export function MusicPlayer() {
         }
       }
 
+      // Signed URLs may have expired — refresh once and retry.
+      try {
+        failedRef.current.clear();
+        await loadQueue(true);
+        const refreshed = queueRef.current;
+        for (let offset = 0; offset < refreshed.length; offset += 1) {
+          const idx = ((fromIndex ?? 0) + offset) % refreshed.length;
+          indexRef.current = idx;
+          try {
+            await startTrack(refreshed[idx]);
+            return;
+          } catch {
+            continue;
+          }
+        }
+      } catch {
+        // fall through
+      }
+
       playingRef.current = false;
       setStatus("error");
     },
-    [startTrack]
+    [loadQueue, startTrack]
   );
 
   const play = useCallback(async () => {
@@ -194,16 +180,20 @@ export function MusicPlayer() {
 
     if (status === "paused" && audio.src) {
       try {
-        if (ctxRef.current?.state === "suspended") {
-          await ctxRef.current.resume();
-        }
         audio.volume = 0;
         await audio.play();
         playingRef.current = true;
         setStatus("playing");
         fadeTo(volumeRef.current);
       } catch {
-        setStatus("error");
+        // URL may have expired while paused — restart from queue.
+        setStatus("loading");
+        try {
+          await loadQueue(true);
+          await playFromQueue(indexRef.current);
+        } catch {
+          setStatus("error");
+        }
       }
       return;
     }
@@ -291,11 +281,7 @@ export function MusicPlayer() {
     >
       <button
         type="button"
-        onClick={() => {
-          armAudio();
-          if (status === "playing") pause();
-          else void play();
-        }}
+        onClick={() => (status === "playing" ? pause() : void play())}
         aria-label={status === "playing" ? "Pause music" : "Play music"}
         className="flex h-6 w-6 shrink-0 items-center justify-center rounded-sm text-foreground/80 hover:text-foreground"
       >
@@ -307,11 +293,7 @@ export function MusicPlayer() {
       </button>
 
       <div className="hidden sm:block">
-        <AudioVisualizer
-          analyser={analyser}
-          active={status === "playing"}
-          reducedMotion={reducedMotion}
-        />
+        <AudioVisualizer active={status === "playing"} reducedMotion={reducedMotion} />
       </div>
 
       <div className="min-w-0 flex-1 text-left">
@@ -338,10 +320,7 @@ export function MusicPlayer() {
 
       <button
         type="button"
-        onClick={() => {
-          armAudio();
-          void next();
-        }}
+        onClick={() => void next()}
         aria-label="Next track"
         className="hidden h-6 w-6 shrink-0 items-center justify-center text-foreground/50 hover:text-foreground sm:flex"
       >

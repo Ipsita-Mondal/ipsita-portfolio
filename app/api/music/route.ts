@@ -55,10 +55,36 @@ function normalizeTrack(raw: JamendoTrack): MusicTrack | null {
 function scoreTrack(track: MusicTrack) {
   const haystack = `${track.name} ${track.artist_name}`.toLowerCase();
   let score = 0;
-  if (/(ambient|cinematic|meditation|drone|atmosphere|ethereal|instrumental|score|soothe)/.test(haystack)) score += 3;
-  if (/(electronic|synth|minimal|dark)/.test(haystack)) score += 1;
-  if (/(dance|rap|vocal|party|pop|club)/.test(haystack)) score -= 4;
+  if (/(ambient|cinematic|drone|atmosphere|ethereal|instrumental|score)/.test(haystack)) score += 3;
+  if (/(electronic|synth|minimal|dark|lounge|flow)/.test(haystack)) score += 1;
+  if (/(dance|rap|vocal|party|pop|club|slap house)/.test(haystack)) score -= 4;
   return score;
+}
+
+async function fetchJamendoResults(clientId: string, extra: Record<string, string>) {
+  const params = new URLSearchParams({
+    client_id: clientId,
+    format: "json",
+    limit: "20",
+    audioformat: "mp31",
+    include: "licenses",
+    ...extra,
+  });
+
+  const response = await fetch(`${JAMENDO_TRACKS}?${params.toString()}`, {
+    headers: {
+      Accept: "application/json",
+      "User-Agent": "Mozilla/5.0 (compatible; PortfolioMusic/1.0)",
+    },
+    cache: "no-store",
+  });
+
+  if (!response.ok) return [] as JamendoTrack[];
+  const payload = (await response.json()) as JamendoResponse;
+  if (payload.headers?.status && payload.headers.status !== "success") {
+    return [] as JamendoTrack[];
+  }
+  return payload.results ?? [];
 }
 
 export async function GET() {
@@ -71,45 +97,29 @@ export async function GET() {
     );
   }
 
-  const params = new URLSearchParams({
-    client_id: clientId,
-    format: "json",
-    limit: "20",
-    vocalinstrumental: "instrumental",
-    fuzzytags: "ambient cinematic electronic experimental",
-    audioformat: "mp31",
-    include: "licenses",
-    order: "popularity_week",
-  });
-
   try {
-    const response = await fetch(`${JAMENDO_TRACKS}?${params.toString()}`, {
-      headers: { Accept: "application/json" },
-      cache: "no-store",
+    let results = await fetchJamendoResults(clientId, {
+      vocalinstrumental: "instrumental",
+      fuzzytags: "ambient cinematic electronic experimental",
+      order: "popularity_week",
     });
 
-    if (!response.ok) {
-      return NextResponse.json(
-        { error: "Music unavailable.", tracks: [] },
-        { status: 502 }
-      );
+    if (results.length === 0) {
+      results = await fetchJamendoResults(clientId, {
+        vocalinstrumental: "instrumental",
+        tags: "ambient",
+        order: "popularity_month",
+      });
     }
 
-    const payload = (await response.json()) as JamendoResponse;
-    if (payload.headers?.status && payload.headers.status !== "success") {
-      return NextResponse.json(
-        { error: "Music unavailable.", tracks: [] },
-        { status: 502 }
-      );
-    }
-
+    const brokenIds = new Set(["2034080"]);
     const seen = new Set<string>();
     const preferred: MusicTrack[] = [];
     const rest: MusicTrack[] = [];
 
-    for (const raw of payload.results ?? []) {
+    for (const raw of results) {
       const track = normalizeTrack(raw);
-      if (!track || seen.has(track.id)) continue;
+      if (!track || seen.has(track.id) || brokenIds.has(track.id)) continue;
       seen.add(track.id);
       if (scoreTrack(track) < 0) rest.push(track);
       else preferred.push(track);

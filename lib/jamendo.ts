@@ -16,38 +16,56 @@ export async function fetchJamendoTrackAudio(
   id: string,
   clientId: string
 ): Promise<string | null> {
-  for (const audioformat of ["mp31", "mp32"] as const) {
-    const params = new URLSearchParams({
-      client_id: clientId,
-      format: "json",
-      limit: "1",
-      id,
-      audioformat,
-    });
+  // `audioformat` combined with `id` returns zero results on Jamendo.
+  const params = new URLSearchParams({
+    client_id: clientId,
+    format: "json",
+    limit: "1",
+    id,
+  });
 
-    const response = await fetch(`${JAMENDO_TRACKS}?${params.toString()}`, {
-      headers: { Accept: "application/json" },
-      cache: "no-store",
-    });
-    if (!response.ok) continue;
+  const response = await fetch(`${JAMENDO_TRACKS}?${params.toString()}`, {
+    headers: {
+      Accept: "application/json",
+      "User-Agent": "Mozilla/5.0 (compatible; PortfolioMusic/1.0)",
+    },
+    cache: "no-store",
+  });
+  if (!response.ok) return null;
 
-    const payload = (await response.json()) as {
-      results?: Array<{ audio?: string }>;
-    };
-    const audio = String(payload.results?.[0]?.audio ?? "").trim();
-    if (!audio) continue;
+  const payload = (await response.json()) as {
+    results?: Array<{ audio?: string }>;
+  };
+  const audio = String(payload.results?.[0]?.audio ?? "").trim();
+  if (!audio) return null;
 
-    try {
-      const url = new URL(audio);
-      if (url.protocol === "https:" && isJamendoHost(url.hostname)) {
-        return audio;
-      }
-    } catch {
-      continue;
+  try {
+    const url = new URL(audio);
+    if (url.protocol === "https:" && isJamendoHost(url.hostname)) {
+      return audio;
     }
+  } catch {
+    return null;
   }
 
   return null;
+}
+
+export async function jamendoAudioExists(audioUrl: string) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 4000);
+  try {
+    const response = await fetch(audioUrl, {
+      headers: { ...UPSTREAM_HEADERS, Range: "bytes=0-255" },
+      cache: "no-store",
+      signal: ctrl.signal,
+    });
+    return response.ok || response.status === 206;
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 export async function proxyJamendoAudio(audioUrl: string, request: NextRequest) {
