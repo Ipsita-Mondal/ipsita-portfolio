@@ -12,8 +12,8 @@ const experiences = [
   {
     number: "02",
     title: "SDE Intern",
-    description: "Business Core Solutions (July 2026 - Aug 2026)",
-    code: `Developed Flutter mobile workflows for temporary privileged-access requests. Integrated REST APIs for submission, validation, and status tracking with role-based emergency approval flows.`,
+    description: "Polygnan (Aug 2026 - Sep 2026)",
+    code: `Built the administrative layer of EYFI — transforming student registration and platform activity into a centralized operational dashboard with registration management, activity monitoring, analytics, and admin workflows.`,
   },
   {
     number: "03",

@@ -1,71 +1,76 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
-import Image from "next/image";
-import { AnimatedWave } from "./animated-wave";
-
-const socialLinks = [
-  { name: "LinkedIn", href: "https://www.linkedin.com/in/avi-srivastava26/" },
-  { name: "GitHub", href: "https://github.com/avinormie" },
-  { name: "Codolio", href: "https://codolio.com/profile/avi_sriv" },
-];
+import { useRef, type PointerEvent } from "react";
+import { LiveClock } from "./live-clock";
+import { VisitorLabel } from "./visitor-label";
 
 export function FooterSection() {
+  const footerRef = useRef<HTMLElement>(null);
+  const year = new Date().getFullYear();
+
+  const onMove = (e: PointerEvent<HTMLElement>) => {
+    const el = footerRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    el.style.setProperty("--footer-mx", `${(x / rect.width) * 100}%`);
+    el.style.setProperty("--footer-my", `${(y / rect.height) * 100}%`);
+
+    const edgeX = rect.width - 8;
+    const dist = Math.abs(x - edgeX);
+    const proximity = Math.max(0, 1 - dist / 140);
+    el.style.setProperty("--footer-edge", proximity.toFixed(3));
+  };
+
+  const onLeave = () => {
+    const el = footerRef.current;
+    if (!el) return;
+    el.style.setProperty("--footer-edge", "0");
+  };
+
   return (
-    <footer className="relative border-t border-foreground/10" id="contact">
-      {/* Animated wave background */}
-      <div className="absolute inset-0 h-64 opacity-20 pointer-events-none overflow-hidden">
-        <AnimatedWave />
-      </div>
-      
-      <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12">
-        {/* Main Footer */}
-        <div className="py-16 lg:py-24 flex flex-col items-center text-center">
-          <div className="flex flex-col items-center gap-4 mb-6">
-            <Image 
-              src="/ipsita.jpg" 
-              alt="Ipsita Mondal" 
-              width={80} 
-              height={80} 
-              className="rounded-full object-cover border border-foreground/10"
-            />
-            <p className="text-3xl font-display mt-2">IPSITA MONDAL</p>
-          </div>
+    <footer
+      ref={footerRef}
+      id="contact"
+      className="system-footer relative overflow-hidden"
+      onPointerMove={onMove}
+      onPointerLeave={onLeave}
+    >
+      <div className="system-footer-atmosphere pointer-events-none absolute inset-0" aria-hidden />
+      <div className="hero-grain pointer-events-none absolute inset-0" aria-hidden />
+      <div className="system-footer-cursor pointer-events-none absolute inset-0" aria-hidden />
+      <div className="system-footer-edge" aria-hidden />
 
-          <p className="text-xl text-muted-foreground leading-relaxed mb-8 max-w-md">
-            Fullstack developer | AI Engineer
+      <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12 py-10 lg:py-14">
+        <div className="space-y-2">
+          <LiveClock />
+          <p className="font-mono text-[11px] tracking-[0.08em] uppercase text-muted-foreground">
+            India · Remote
           </p>
-
-          {/* Social Links */}
-          <nav aria-label="Social media links">
-            <ul className="flex gap-6 justify-center list-none">
-              {socialLinks.map((link) => (
-                <li key={link.name}>
-                  <a
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm text-foreground/70 hover:text-foreground transition-colors flex items-center gap-1 group"
-                  >
-                    {link.name}
-                    <ArrowUpRight className="w-3 h-3 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <p className="font-mono text-[11px] tracking-[0.08em] uppercase text-muted-foreground inline-flex items-center gap-2.5">
+            <span className="relative flex h-1.5 w-1.5">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-40" />
+              <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-green-500" />
+            </span>
+            Open to New Projects
+          </p>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="py-8 border-t border-foreground/10 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-muted-foreground">
-            © 2026 Ipsita Mondal. All rights reserved.
+        <div className="system-footer-divider my-8 lg:my-10" />
+
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="font-mono text-[11px] tracking-[0.08em] uppercase text-muted-foreground">
+            © {year} Ipsita Mondal.
           </p>
 
-          <div className="flex items-center gap-4 text-sm text-muted-foreground">
-            <span className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-green-500" />
-              Open to new projects
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-10">
+            <VisitorLabel />
+            <span className="system-footer-agent font-mono text-[10px] tracking-[0.16em] uppercase text-muted-foreground/70">
+              Agent View
+              <span className="system-footer-agent-arrow" aria-hidden>
+                →
+              </span>
             </span>
           </div>
         </div>

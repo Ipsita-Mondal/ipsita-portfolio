@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Menu, X, Sun, Moon } from "lucide-react";
 import { useTheme } from "next-themes";
+import { MusicPlayer } from "@/components/MusicPlayer";
 
 const navLinks = [
   { name: "Home", href: "/" },
@@ -72,8 +73,8 @@ export function Navigation() {
       <nav 
         className={`mx-auto transition-all duration-500 ${
           isScrolled || isMobileMenuOpen
-            ? "bg-background/70 backdrop-blur-xl border border-foreground/10 rounded-2xl shadow-lg max-w-[1200px]"
-            : "bg-background/30 backdrop-blur-md max-w-[1400px]"
+            ? "bg-background/55 backdrop-blur-xl border border-foreground/8 rounded-2xl shadow-[0_8px_40px_rgba(0,0,0,0.12)] max-w-[1200px]"
+            : "bg-transparent max-w-[1400px]"
         }`}
       >
         <div 
@@ -104,6 +105,7 @@ export function Navigation() {
 
           {/* Desktop CTA + Theme Toggle */}
           <div className="hidden md:flex items-center gap-3">
+            <MusicPlayer />
             <ThemeToggle />
             <Button
               size="sm"
@@ -118,6 +120,7 @@ export function Navigation() {
 
           {/* Mobile: Theme Toggle + Menu Button */}
           <div className="md:hidden flex items-center gap-2">
+            <MusicPlayer />
             <ThemeToggle />
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}

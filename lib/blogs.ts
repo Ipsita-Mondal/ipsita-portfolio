@@ -688,76 +688,136 @@ SVS Food currently reports **60K+ customers** and three locations, while its tec
   },
 
   {
-    slug: 'studysync-learning',
-    title: 'StudySync: Engineering Real-Time Collaboration',
+    slug: 'delhi-wala-halwai',
+    title: 'Delhi Wala Halwai: Building a Modern Sweets E-Commerce Platform',
     description:
-      'A real-time learning platform built around WebSocket communication, synchronized application state, collaborative workflows, and scalable client-server communication.',
+      'A Next.js and MongoDB e-commerce experience for Delhi Wala Halwai — catalogue browsing across sweets, namkeen, bhaji and sawamani, cart flows, Google authentication, and a production-ready storefront.',
     date: 'August 2025',
     tags: [
+      'Next.js',
       'React',
-      'Node.js',
-      'Socket.IO',
-      'WebSockets',
+      'MongoDB',
+      'TypeScript',
       'TailwindCSS',
-      'Real-Time Systems',
-      'State Synchronization'
+      'Google OAuth',
+      'E-Commerce'
     ],
     image: '/projects/delhiwalahalwai.png',
     content: `
 ## Overview
 
-StudySync was built to explore real-time application architecture in an educational collaboration environment.
+**Delhi Wala Halwai (DWH)** is a traditional Indian sweets and savouries brand brought online through a modern e-commerce storefront.
 
-The primary engineering challenge was maintaining synchronized state between multiple users without relying on traditional request-response polling.
+The live product is available at [delhiwalahalwai.com](https://www.delhiwalahalwai.com/).
 
-## Real-Time Architecture
+The goal was to give customers a clean digital way to browse and order across core product families — **Sweets, Namkeen, Bhaji, and Sawamani** — while keeping authentication, cart, and catalogue workflows production-ready.
 
-The application uses Socket.IO to maintain persistent communication between clients and the backend.
+## The Challenge
 
-The basic architecture is:
+A sweets brand storefront has different constraints from a generic shop:
 
-**Client A ↔ WebSocket Server ↔ Client B**
+- Large visual catalogues with many SKUs across categories
+- Clear navigation between product collections
+- Reliable cart and session behaviour
+- Simple sign-in for returning customers
+- Fast page loads for image-heavy product pages
+- A brand feel that still feels traditional and premium
 
-This allows events to be propagated immediately instead of requiring clients to continuously poll the server.
+The engineering work focused on making those flows feel seamless rather than building a one-off brochure site.
 
-## State Synchronization
+## What I Built
 
-Real-time applications introduce a different class of problems.
+### Product catalogue & collections
 
-When multiple users can change shared state, the application must reason about:
+Implemented collection-based browsing for:
 
-- Event ordering
-- Connection lifecycle
-- Reconnection
-- State updates
-- Duplicate events
-- Client synchronization
+- Sweets
+- Namkeen / Savouries
+- Bhaji
+- Sawamani
+- About the brand
 
-The project provided practical experience understanding these problems before applying similar concepts to larger systems.
+Each collection routes to a dedicated catalogue surface so customers can move from discovery to product detail without friction.
 
-## Backend Engineering
+### Cart & shopping flow
 
-The Node.js backend handles real-time events and coordinates communication between connected users.
+Built cart interactions as a first-class part of the experience — add, review, and progress toward checkout — with UI state that stays consistent as customers move between collections.
 
-The server acts as the central authority for events rather than allowing clients to directly modify each other's state.
+### Google authentication
+
+Integrated **Sign in with Google** so customers can authenticate quickly without a heavy custom account flow. Auth state is connected to the shopping experience rather than treated as an isolated page.
+
+### Search & discovery
+
+Added search affordances on the storefront so customers can find specific sweets and savouries without only relying on category navigation.
+
+## Technology Stack
+
+| Layer | Choice |
+| --- | --- |
+| Frontend | Next.js (App Router), React, TypeScript |
+| Styling | Tailwind CSS |
+| Database | MongoDB |
+| Auth | Google OAuth |
+| Deployment | Modern Next.js hosting pipeline |
+
+**Next.js** was chosen for routing, image optimization, and a strong foundation for SEO-friendly product pages. **MongoDB** stores catalogue, user, and order-related documents in a flexible schema that fits evolving product attributes.
+
+## Architecture
+
+\`\`\`text
+Browser
+   │
+   ▼
+Next.js App (Vercel / Node runtime)
+   │
+   ├── Collections & product pages
+   ├── Cart / session UI
+   ├── Google OAuth sign-in
+   └── API routes / server actions
+           │
+           ▼
+        MongoDB
+   (products, users, carts, orders)
+\`\`\`
+
+Keeping the storefront and data access close to the Next.js application made it easier to ship catalogue changes and auth-aware shopping flows without a heavyweight separate frontend/backend split for this product surface.
 
 ## Frontend Engineering
 
-The React frontend maintains local application state while responding to real-time events from the server.
+The UI is organised around:
 
-The UI was designed around immediate feedback so users could see changes without manually refreshing the application.
+- A persistent brand header and navigation
+- Collection pages for each product family
+- Product browsing with strong visual hierarchy
+- Cart and sign-in entry points always available
 
-## Deployment
+Image-heavy pages rely on Next.js image optimization so the brand photography stays sharp without destroying performance.
 
-The frontend was deployed on Vercel while backend services were deployed independently.
+## Data Modelling with MongoDB
 
-This separation provided a useful understanding of deploying frontend and backend systems independently while maintaining reliable communication between them.
+MongoDB suited the catalogue because product documents can carry category-specific fields without forcing a rigid relational schema too early.
+
+Typical entities include:
+
+- Products / SKUs
+- Collections / categories
+- Users (Google identity)
+- Cart state
+- Order records
 
 ## Engineering Takeaway
 
-StudySync was an important stepping stone toward understanding event-driven and real-time architectures.
+Delhi Wala Halwai was a practical exercise in shipping a **real consumer e-commerce surface** end to end — not a demo cart.
 
-The project helped establish the foundations for later work involving WebSockets, event-driven processing, and distributed backend systems.
+The important lessons:
+
+- Collection-first IA matters as much as checkout polish for food brands
+- Auth should reduce friction, not add ceremony
+- Next.js + MongoDB is a fast path to a maintainable catalogue + user system
+- Production storefronts succeed when browsing, cart, and identity feel like one product
+
+Live site: [www.delhiwalahalwai.com](https://www.delhiwalahalwai.com/)
 `
   },
 
@@ -776,7 +836,8 @@ The project helped establish the foundations for later work involving WebSockets
       'NLP',
       'TTS'
     ],
-    image: '/projects/cyted.jpeg',
+    image: '/projects/vanik.png',
+    gallery: ['/projects/vanik.png', '/projects/vanik-home.png'],
     content: `
 ## Overview
 

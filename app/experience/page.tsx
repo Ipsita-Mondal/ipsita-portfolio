@@ -25,12 +25,12 @@ const experiences = [
   {
     number: '02',
     role: 'SDE Intern',
-    company: 'Business Core Solutions',
-    period: 'July 2026 – Aug 2026',
+    company: 'Polygnan',
+    period: 'Aug 2026 – Sep 2026',
     highlights: [
-      'Built Flutter mobile workflows for temporary privileged-access requests.',
-      'Integrated REST APIs for submission, validation, and status tracking.',
-      'Implemented role-based emergency approval flows.',
+      'Built the administrative layer of EYFI, transforming student registration and platform activity into a centralized operational dashboard.',
+      'Implemented registration management, activity monitoring, and analytics for real-time visibility into platform operations.',
+      'Designed administrative workflows that gave the team a single place to manage and oversee day-to-day platform activity.',
     ],
   },
   {
