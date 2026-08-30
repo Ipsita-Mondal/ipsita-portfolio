@@ -76,6 +76,8 @@ export async function proxyJamendoAudio(audioUrl: string, request: NextRequest) 
         ? contentType
         : "audio/mpeg",
     "Cache-Control": "no-store",
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Expose-Headers": "Content-Length, Content-Range, Accept-Ranges",
   });
 
   const contentLength = upstream.headers.get("content-length");

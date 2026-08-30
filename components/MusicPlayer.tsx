@@ -123,7 +123,7 @@ export function MusicPlayer() {
 
     const response = await fetch("/api/music");
     const payload = (await response.json()) as { tracks?: MusicTrack[] };
-    const tracks = shuffle(payload.tracks ?? []).filter((item) => item.audio);
+    const tracks = shuffle(payload.tracks ?? []).filter((item) => item.id);
 
     if (!response.ok || tracks.length === 0) {
       throw new Error("unavailable");
@@ -143,21 +143,24 @@ export function MusicPlayer() {
       setStatus("loading");
       audio.pause();
       audio.volume = 0;
-      audio.src = streamUrl(next.audio);
+      audio.src = streamUrl(next.id);
+      audio.load();
 
       try {
+        if (ctxRef.current?.state === "suspended") {
+          await ctxRef.current.resume();
+        }
         await audio.play();
         playingRef.current = true;
         setStatus("playing");
         fadeTo(volumeRef.current);
-        await ensureGraph();
       } catch {
         failedRef.current.add(next.id);
         playingRef.current = false;
         throw new Error("playback");
       }
     },
-    [ensureGraph, fadeTo]
+    [fadeTo]
   );
 
   const playFromQueue = useCallback(
@@ -191,12 +194,14 @@ export function MusicPlayer() {
 
     if (status === "paused" && audio.src) {
       try {
+        if (ctxRef.current?.state === "suspended") {
+          await ctxRef.current.resume();
+        }
         audio.volume = 0;
         await audio.play();
         playingRef.current = true;
         setStatus("playing");
         fadeTo(volumeRef.current);
-        await ensureGraph();
       } catch {
         setStatus("error");
       }
@@ -211,7 +216,7 @@ export function MusicPlayer() {
       playingRef.current = false;
       setStatus("error");
     }
-  }, [ensureGraph, fadeTo, loadQueue, playFromQueue, status]);
+  }, [fadeTo, loadQueue, playFromQueue, status]);
 
   const pause = useCallback(() => {
     playingRef.current = false;
@@ -286,7 +291,11 @@ export function MusicPlayer() {
     >
       <button
         type="button"
-        onClick={() => (status === "playing" ? pause() : void play())}
+        onClick={() => {
+          armAudio();
+          if (status === "playing") pause();
+          else void play();
+        }}
         aria-label={status === "playing" ? "Pause music" : "Play music"}
         className="flex h-6 w-6 shrink-0 items-center justify-center rounded-sm text-foreground/80 hover:text-foreground"
       >
@@ -329,7 +338,10 @@ export function MusicPlayer() {
 
       <button
         type="button"
-        onClick={() => void next()}
+        onClick={() => {
+          armAudio();
+          void next();
+        }}
         aria-label="Next track"
         className="hidden h-6 w-6 shrink-0 items-center justify-center text-foreground/50 hover:text-foreground sm:flex"
       >
