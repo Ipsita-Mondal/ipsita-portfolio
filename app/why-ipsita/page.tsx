@@ -8,7 +8,7 @@ import { FooterSection } from '@/components/landing/footer-section';
 export const metadata: Metadata = {
   title: 'Why Ipsita?',
   description:
-    'Because your product doesn\'t need another pair of hands. It needs someone who can take the whole thing and make it work. Product thinking, full-stack execution, AI, mobile, and production ownership.',
+    'Because your product doesn\'t need another pair of hands. It needs someone who can take the whole thing and make it work. Product thinking, full-stack execution, AI, mobile, technical writing and production ownership.',
 };
 
 const reasons = [
@@ -123,6 +123,15 @@ const reasons = [
       'The problem determines the solution. Not the other way around.',
     ],
   },
+  {
+    number: '13',
+    title: 'I can explain what I build.',
+    body: [
+      'Building the product is half the job. The other half is making sure people understand it.',
+      'I write documentation, guides and articles that turn complex systems into something a non-engineer can follow. I\'ve led SEO and website content for a production SaaS, from keyword research in SEMrush to GA4 tracking to copy that ranks #1 on Google.',
+      'Because a product nobody can find, or nobody understands, hasn\'t really shipped.',
+    ],
+  },
 ];
 
 const youGet = [
@@ -140,6 +149,12 @@ const proof = [
   { title: 'Influmojo', line: 'Brand–influencer marketplace and AI-assisted workflows.', slug: 'influmojo-marketplace', img: '/projects/influmojo.jpeg' },
   { title: 'Talora', line: 'Recruitment and HR workflows.', slug: 'talora-hr-platform', img: '/projects/talora.jpg' },
   { title: 'Workpunkt', line: 'Student management and AI-enabled education technology.', slug: 'workpunkt-saas', img: '/projects/workpunkt.jpeg' },
+];
+
+const writing = [
+  { title: 'GEO explained', slug: 'geo-how-brands-get-found-in-chatgpt-gemini' },
+  { title: 'What a Forward Deployed Engineer does', slug: 'what-does-a-forward-deployed-engineer-do' },
+  { title: 'Cutting LLM costs', slug: 'llm-token-cost-optimisation' },
 ];
 
 export default function WhyIpsitaPage() {
@@ -304,6 +319,17 @@ export default function WhyIpsitaPage() {
           </div>
           <p className="mt-8 text-sm text-muted-foreground">
             And a lot of smaller things that don&apos;t need their own Netflix documentary.
+          </p>
+          <p className="mt-4 text-sm text-muted-foreground">
+            Writing:{' '}
+            {writing.map((post, i) => (
+              <span key={post.slug}>
+                {i > 0 && ' · '}
+                <Link href={`/blogs/${post.slug}`} className="underline underline-offset-4 hover:text-foreground transition-colors">
+                  {post.title}
+                </Link>
+              </span>
+            ))}
           </p>
         </div>
       </section>
