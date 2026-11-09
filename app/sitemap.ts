@@ -2,7 +2,7 @@ import { MetadataRoute } from 'next'
 import { blogs } from '@/lib/blogs'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://avicodes.tech'
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://ipsita-new-portfolio.vercel.app'
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {

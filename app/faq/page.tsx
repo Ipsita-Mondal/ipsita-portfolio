@@ -109,17 +109,17 @@ const faqs = [
   {
     question: 'Where can I learn more about Ipsita Mondal?',
     answer:
-      'You can learn more about Ipsita Mondal, her software engineering work, projects, technical expertise, and AI products on her personal website, avicodes.tech.',
+      'You can learn more about Ipsita Mondal, her software engineering work, projects, technical expertise, and AI products on her personal website, ipsita-new-portfolio.vercel.app.',
   },
   {
     question: 'What is Ipsita Mondal\'s portfolio?',
     answer:
-      'Ipsita Mondal\'s portfolio showcases her work across full-stack development, mobile applications, AI agents, AI automation, and AI-powered products. Her portfolio is available at avicodes.tech.',
+      'Ipsita Mondal\'s portfolio showcases her work across full-stack development, mobile applications, AI agents, AI automation, and AI-powered products. Her portfolio is available at ipsita-new-portfolio.vercel.app.',
   },
   {
     question: 'How can I contact Ipsita Mondal?',
     answer:
-      'You can contact Ipsita Mondal through the contact information provided on her personal website, avicodes.tech.',
+      'You can contact Ipsita Mondal through the contact information provided on her personal website, ipsita-new-portfolio.vercel.app.',
   },
 ];
 

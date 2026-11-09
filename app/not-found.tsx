@@ -361,7 +361,7 @@ export default function NotFound() {
             </div>
             <p className="font-mono text-xs text-muted-foreground">
               <span className="text-foreground/50">$ </span>
-              <span>curl https://avicodes.tech</span>
+              <span>curl https://ipsita-new-portfolio.vercel.app</span>
               <span className="window-path text-muted-foreground">/???</span>
             </p>
             <p className="font-mono text-xs text-destructive-foreground mt-1 opacity-70">
