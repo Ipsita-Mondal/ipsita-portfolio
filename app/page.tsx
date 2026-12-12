@@ -6,6 +6,10 @@ import { HowItWorksSection } from "@/components/landing/how-it-works-section";
 import { InfrastructureSection } from "@/components/landing/infrastructure-section";
 import { FooterSection } from "@/components/landing/footer-section";
 import { LiquidCursor } from "@/components/landing/liquid-cursor";
+import { ContributionTreeSection } from "@/components/landing/contribution-tree-section";
+
+// Re-generate hourly so the tree keeps growing with new contributions.
+export const revalidate = 3600;
 
 export default function Home() {
   return (
@@ -15,6 +19,7 @@ export default function Home() {
       <HeroSection />
       <WhatWhereWho />
       <FeaturedProjectsSection />
+      <ContributionTreeSection />
       <HowItWorksSection />
       <InfrastructureSection />
       <FooterSection />
