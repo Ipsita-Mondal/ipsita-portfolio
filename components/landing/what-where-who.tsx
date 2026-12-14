@@ -12,7 +12,7 @@ const whatItems = [
 ];
 
 const socialLinks = [
-  { name: "GitHub", href: "https://github.com/Ipsita-Mondal-30" },
+  { name: "GitHub", href: "https://github.com/Ipsita-Mondal" },
   { name: "LinkedIn", href: "https://www.linkedin.com/in/ipsita-mondal-865912313/" },
   { name: "Codolio", href: "https://codolio.com/profile/ipsitaa_30" },
 ];
