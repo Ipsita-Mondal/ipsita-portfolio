@@ -6,7 +6,7 @@
  * used instead, which also counts private contributions shown on your profile.
  * Results are cached for an hour by Next's fetch cache.
  */
-export const GITHUB_USER = process.env.GITHUB_USERNAME || "Ipsita-Mondal-30";
+export const GITHUB_USER = process.env.GITHUB_USERNAME || "Ipsita-Mondal";
 const REVALIDATE = 3600;
 
 export type ContributionDay = { date: string; count: number; level: number };

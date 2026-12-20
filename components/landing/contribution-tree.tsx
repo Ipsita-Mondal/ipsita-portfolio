@@ -43,7 +43,7 @@ export function ContributionTree({ data }: { data: ContributionData | null }) {
             ))}
           </dl>
           <a
-            href={`https://github.com/${data?.user ?? "Ipsita-Mondal-30"}`}
+            href={`https://github.com/${data?.user ?? "Ipsita-Mondal"}`}
             target="_blank" rel="noopener noreferrer"
             className="inline-flex mt-8 font-mono text-sm underline underline-offset-4 hover:opacity-70"
           >
