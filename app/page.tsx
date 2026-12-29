@@ -8,11 +8,14 @@ import { FooterSection } from "@/components/landing/footer-section";
 import { LiquidCursor } from "@/components/landing/liquid-cursor";
 import { ContributionTreeSection } from "@/components/landing/contribution-tree-section";
 import { StorySection } from "@/components/landing/story-section";
+import { getContributions } from "@/lib/github";
 
 // Re-generate hourly so the tree keeps growing with new contributions.
 export const revalidate = 3600;
 
-export default function Home() {
+export default async function Home() {
+  const github = await getContributions();
+
   return (
     <main className="relative min-h-screen overflow-x-clip noise-overlay">
       <LiquidCursor />
@@ -20,7 +23,7 @@ export default function Home() {
       <HeroSection />
       <WhatWhereWho />
       <FeaturedProjectsSection />
-      <StorySection />
+      <StorySection newTotal={github?.total ?? 0} />
       <ContributionTreeSection />
       <HowItWorksSection />
       <InfrastructureSection />

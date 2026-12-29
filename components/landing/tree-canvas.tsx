@@ -45,7 +45,8 @@ function buildTree(total: number, levels: number[]) {
   grow(new THREE.Vector3(0, 0, 0), up.clone(), 0.75 + g * 0.55, 0.07 + g * 0.1, maxDepth);
   segs.sort((x, y) => x.order - y.order);
 
-  const leafCount = Math.min(1600, Math.max(14, Math.round(total / 2)));
+  // floor of 260 so a young account still reads as a tree
+  const leafCount = Math.min(1600, 260 + Math.round(total / 2));
   const active = levels.filter((l) => l > 0);
   const pool = active.length ? active : [1, 2, 3];
   const spread = 0.35 + g * 0.35;
@@ -53,13 +54,13 @@ function buildTree(total: number, levels: number[]) {
     const a = anchors[i % anchors.length];
     const p = new THREE.Vector3((rand() - 0.5) * 2, (rand() - 0.5) * 1.6, (rand() - 0.5) * 2).multiplyScalar(spread).add(a);
     const level = pool[Math.floor(rand() * pool.length)];
-    return { p, s: 0.05 + rand() * 0.06 + g * 0.02, color: new THREE.Color(LEAF_COLORS[level]), rot: rand() * 6 };
+    return { p, s: 0.07 + rand() * 0.06 + g * 0.01, color: new THREE.Color(LEAF_COLORS[level]), rot: rand() * 6 };
   });
   let radius = 0.5, top = 0.5;
   for (const l of leaves) { radius = Math.max(radius, Math.hypot(l.p.x, l.p.z) + l.s); top = Math.max(top, l.p.y + l.s); }
   for (const sg of segs) { radius = Math.max(radius, Math.hypot(sg.b.x, sg.b.z)); top = Math.max(top, sg.b.y); }
   // scale so the whole tree always fits the frame, however much it has grown
-  const fit = Math.min(1.1, 2.2 / radius, 4.2 / top);
+  const fit = Math.min(1.5, 2.2 / radius, 4.2 / top);
   return { segs, leaves, fit };
 }
 
