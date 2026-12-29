@@ -1,0 +1,56 @@
+.road { height: calc(var(--n) * 100svh); }
+.stage { position: sticky; top: 0; height: 100svh; overflow: clip; color: #1d1a17; transition: background-color .7s, color .7s; }
+.stage[data-dark="true"] { color: #f1ede6; }
+.stage header { position: absolute; z-index: 2; inset: 0 0 auto; display: flex; justify-content: space-between; gap: 12px; padding: 20px 6vw; font: 13px var(--font-jetbrains), monospace; }
+.stage header nav { display: flex; gap: 16px; }
+.track { display: flex; height: 100%; width: calc(var(--n) * 100vw); transform: translateX(calc(var(--p, 0) * (var(--n) - 1) * -100vw)); }
+.scene { position: relative; width: 100vw; height: 100%; padding: 12svh 8vw 26svh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.scene h1, .scene h2 { font: 400 clamp(2rem, 5vw, 4.5rem)/1.05 var(--font-instrument-serif), serif; max-width: 14ch; margin: 12px 0; }
+.scene p { max-width: 38ch; line-height: 1.6; opacity: .85; }
+.scene .when { font: 12px var(--font-jetbrains), monospace; letter-spacing: .16em; text-transform: uppercase; opacity: .7; }
+.tree { position: absolute; right: 4vw; bottom: 17svh; width: min(44vw, 560px); height: 68svh; }
+.button { display: inline-block; margin-top: 24px; padding: 12px 24px; border: 1px solid; border-radius: 99px; }
+.signs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; width: 100%; margin-top: 16px; list-style: none; padding: 0; }
+.signs li > * { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 16px; background: #fffaf2; color: #1d1a17; border: 2px solid #7a5a3c; border-radius: 10px; }
+.signs span, .signs small { font-size: 13px; opacity: .7; }
+.ground { position: absolute; inset: auto 0 0; height: 17svh; background: #6f8f5f; border-top: 6px solid #4f6e43; }
+.walker { position: absolute; left: 4vw; bottom: calc(17svh - 6px); width: 60px; height: 110px; overflow: visible; fill: currentColor; stroke: currentColor; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.walker circle, .walker .hair { stroke: #1d1a17; fill: #e8b48f; }
+.walker .hair { fill: none; stroke-width: 7; }
+.walker .leg, .walker .arm { fill: none; }
+.walker .bag { fill: #d9694c; stroke: none; }
+.walker .body { stroke-width: 14; }
+.road[data-facing="left"] .walker { transform: scaleX(-1); }
+.walker .leg { transform-origin: 30px 68px; }
+.walker .arm { transform-origin: 30px 40px; }
+.road[data-walking="true"] .leg, .road[data-walking="true"] .arm.back { animation: swing .6s ease-in-out infinite alternate; }
+.road[data-walking="true"] .leg.back, .road[data-walking="true"] .arm:not(.back) { animation: swing .6s ease-in-out -.6s infinite alternate; }
+@keyframes swing { from { transform: rotate(28deg); } to { transform: rotate(-28deg); } }
+.bare { position: absolute; right: 8vw; bottom: 17svh; width: min(38vw, 420px); fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; }
+.bare circle { fill: #c9833f; stroke: none; animation: fall 3s linear infinite; }
+@keyframes fall { to { transform: translate(14px, 135px); opacity: 0; } }
+.seed { position: absolute; right: 18vw; bottom: calc(17svh - 4px); width: 6px; height: 40px; background: #7fbf6a; border-radius: 6px; }
+.seed::before, .seed::after { content: ""; position: absolute; top: -4px; width: 22px; height: 12px; background: #7fbf6a; border-radius: 100% 0; }
+.seed::before { right: 3px; transform: scaleX(-1); }
+.seed::after { left: 3px; }
+.hint { position: absolute; bottom: 5svh; right: 6vw; color: #fff; font: 12px var(--font-jetbrains), monospace; }
+
+@media (max-width: 800px) {
+  .scene { justify-content: flex-start; padding: 11svh 7vw 0; }
+  .tree { right: 0; width: 100vw; height: 38svh; }
+  .signs { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .signs li > * { padding: 10px; }
+  .bare { width: 60vw; }
+  .walker { width: 44px; height: 80px; }
+}
+
+/* reduced motion or very short screens: read it top to bottom */
+@media (prefers-reduced-motion: reduce), (max-height: 520px) {
+  .road { height: auto; }
+  .stage { position: static; height: auto; overflow: visible; background: #f6e7d8 !important; color: #1d1a17 !important; }
+  .track { flex-direction: column; width: 100%; transform: none; }
+  .scene { width: 100%; height: auto; padding: 80px 7vw; }
+  .tree, .bare, .seed { position: static; width: 100%; max-width: 480px; }
+  .tree { height: 360px; }
+  .ground, .walker, .hint { display: none; }
+}
