@@ -1,9 +1,29 @@
-import { Story } from "@/components/story/story";
-import { getContributions } from "@/lib/github";
+import { Navigation } from "@/components/landing/navigation";
+import { HeroSection } from "@/components/landing/hero-section";
+import { WhatWhereWho } from "@/components/landing/what-where-who";
+import { FeaturedProjectsSection } from "@/components/landing/featured-projects-section";
+import { HowItWorksSection } from "@/components/landing/how-it-works-section";
+import { InfrastructureSection } from "@/components/landing/infrastructure-section";
+import { FooterSection } from "@/components/landing/footer-section";
+import { LiquidCursor } from "@/components/landing/liquid-cursor";
+import { ContributionTreeSection } from "@/components/landing/contribution-tree-section";
 
-// Re-generate hourly so the new tree keeps growing with new contributions.
+// Re-generate hourly so the tree keeps growing with new contributions.
 export const revalidate = 3600;
 
-export default async function Home() {
-  return <Story data={await getContributions()} />;
+export default function Home() {
+  return (
+    <main className="relative min-h-screen overflow-x-hidden noise-overlay">
+      <LiquidCursor />
+      <Navigation />
+      <HeroSection />
+      <WhatWhereWho />
+      <FeaturedProjectsSection />
+      <ContributionTreeSection />
+      <HowItWorksSection />
+      <InfrastructureSection />
+      <FooterSection />
+    </main>
+  );
 }
+  
