@@ -106,7 +106,9 @@ function World({ road, chapters, newTotal, onChapter }: Props) {
   const still = useRef({ rot: 0.6, down: true }); // stops the reused tree from spinning
   const at = useRef({ x: 0, step: 0 });
 
-  useFrame(({ camera, size }, dt) => {
+  const reduced = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  useFrame(({ camera, size, clock }, dt) => {
     const el = road.current;
     if (!el || !walker.current) return;
     const span = el.offsetHeight - window.innerHeight;
@@ -125,11 +127,18 @@ function World({ road, chapters, newTotal, onChapter }: Props) {
     const facing = !moving ? -1.25 : speed < 0 ? -Math.PI + 0.25 : -0.25;
     walker.current.rotation.y += (facing - walker.current.rotation.y) * Math.min(1, dt * 8);
     limbs.current.forEach((g, i) => g && (g.rotation.z = swing * (i === 0 || i === 3 ? 1 : -1)));
+    // wave hello during the introduction
+    const arm = limbs.current[3];
+    if (arm) {
+      const hello = !moving && p * (chapters - 1) < 0.5;
+      const wave = hello ? -2.5 + (reduced ? 0 : Math.sin(clock.elapsedTime * 7) * 0.3) : 0;
+      arm.rotation.x += (wave - arm.rotation.x) * Math.min(1, dt * 8);
+    }
 
     // pull back on narrow screens so about 5.6 units stay in view
     const z = Math.max(9, 5.6 / (0.768 * (size.width / size.height)));
     // on wide screens keep the figure clear of the text column
-    camera.position.set(at.current.x + (size.width > size.height ? 0.4 : 1.3), z * 0.23 + 0.3, z);
+    camera.position.set(at.current.x + (size.width > size.height ? -0.1 : 1.3), z * 0.23 + 0.3, z);
     camera.lookAt(camera.position.x, z * 0.23, 0);
   });
 
@@ -142,12 +151,12 @@ function World({ road, chapters, newTotal, onChapter }: Props) {
 
   return (
     <>
-      {tree(0)}
-      {tree(1, 2138, true)}
+      {tree(1)}
+      {tree(2, 2138, true)}
       {/* the new account, live */}
-      {tree(3, newTotal)}
-      <mesh position={[1.5 * GAP, -3, -1]}>
-        <boxGeometry args={[6 * GAP, 6, 7]} />
+      {tree(4, newTotal)}
+      <mesh position={[2 * GAP, -3, -1]}>
+        <boxGeometry args={[7 * GAP, 6, 7]} />
         <meshStandardMaterial color="#6f8f5f" roughness={1} />
       </mesh>
       <group ref={walker} scale={1.15}><Figure limbs={limbs} /></group>
