@@ -63,7 +63,7 @@ function buildTree(total: number, levels: number[]) {
   return { segs, leaves, fit };
 }
 
-function Tree({ total, levels, drag, animate }: Props & { drag: React.MutableRefObject<{ rot: number; down: boolean }>; animate: boolean }) {
+export function Tree({ total, levels, drag, animate, bare }: Props & { bare?: boolean; drag: React.MutableRefObject<{ rot: number; down: boolean }>; animate: boolean }) {
   const group = useRef<THREE.Group>(null);
   const branches = useRef<THREE.InstancedMesh>(null);
   const leafMesh = useRef<THREE.InstancedMesh>(null);
@@ -106,11 +106,11 @@ function Tree({ total, levels, drag, animate }: Props & { drag: React.MutableRef
 
   return (
     <group ref={group} position={[0, -2.6, 0]} scale={tree.fit}>
-      <instancedMesh ref={branches} args={[undefined, undefined, tree.segs.length]}>
+      <instancedMesh frustumCulled={false} ref={branches} args={[undefined, undefined, tree.segs.length]}>
         <cylinderGeometry args={[0.72, 1, 1, 6]} />
         <meshStandardMaterial color="#6b4f3a" roughness={0.95} />
       </instancedMesh>
-      <instancedMesh ref={leafMesh} args={[undefined, undefined, tree.leaves.length]}>
+      <instancedMesh frustumCulled={false} visible={!bare} ref={leafMesh} args={[undefined, undefined, tree.leaves.length]}>
         <icosahedronGeometry args={[1, 0]} />
         <meshStandardMaterial roughness={0.7} flatShading />
       </instancedMesh>

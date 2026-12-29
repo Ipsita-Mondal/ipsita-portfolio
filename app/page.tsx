@@ -7,18 +7,20 @@ import { InfrastructureSection } from "@/components/landing/infrastructure-secti
 import { FooterSection } from "@/components/landing/footer-section";
 import { LiquidCursor } from "@/components/landing/liquid-cursor";
 import { ContributionTreeSection } from "@/components/landing/contribution-tree-section";
+import { StorySection } from "@/components/landing/story-section";
 
 // Re-generate hourly so the tree keeps growing with new contributions.
 export const revalidate = 3600;
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen overflow-x-hidden noise-overlay">
+    <main className="relative min-h-screen overflow-x-clip noise-overlay">
       <LiquidCursor />
       <Navigation />
       <HeroSection />
       <WhatWhereWho />
       <FeaturedProjectsSection />
+      <StorySection />
       <ContributionTreeSection />
       <HowItWorksSection />
       <InfrastructureSection />
