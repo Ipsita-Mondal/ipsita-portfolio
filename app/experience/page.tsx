@@ -3,59 +3,13 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { Navigation } from '@/components/landing/navigation';
 import { FooterSection } from '@/components/landing/footer-section';
+import { certificates, experiences } from '@/lib/experience';
 
 export const metadata: Metadata = {
   title: 'Experience',
   description:
     'Work experience of Ipsita Mondal — full-stack roles across AI platforms, food-tech systems, and production SaaS.',
 };
-
-const experiences = [
-  {
-    number: '01',
-    role: 'AI Workflow Developer',
-    company: 'AvyuktaVerseAi',
-    period: 'Aug 2026 – Nov 2026',
-    highlights: [
-      'Built AI-based automation workflows using Microsoft Power Platform.',
-      'Designed intelligent process flows integrating LLMs with enterprise data sources.',
-      'Delivered end-to-end AI-powered solutions for business process automation.',
-    ],
-  },
-  {
-    number: '02',
-    role: 'SDE Intern',
-    company: 'Polygnan',
-    period: 'Aug 2026 – Sep 2026',
-    highlights: [
-      'Built the administrative layer of EYFI, transforming student registration and platform activity into a centralized operational dashboard.',
-      'Implemented registration management, activity monitoring, and analytics for real-time visibility into platform operations.',
-      'Designed administrative workflows that gave the team a single place to manage and oversee day-to-day platform activity.',
-    ],
-  },
-  {
-    number: '03',
-    role: 'Full Stack Developer',
-    company: 'Kaana AI Technologies',
-    period: 'Dec 2025 – June 2026',
-    highlights: [
-      'Architected a scalable brand–influencer marketplace.',
-      'Implemented modular backend services with RBAC and Exotel integrations.',
-      'Designed AI-powered influencer matching and shipped Next.js + React Native apps.',
-    ],
-  },
-  {
-    number: '04',
-    role: 'SDE Intern',
-    company: 'SVS Food',
-    period: 'July 2026 – August 2026',
-    highlights: [
-      'Built an ArcFace-powered employee attendance system with React Native, Android native modules, and Swift/iOS.',
-      'Integrated DigiLocker identity verification into employee onboarding and authentication workflows.',
-      'Implemented WhatsApp Business messaging, support ticketing, and marketing broadcasts across Fastify, PostgreSQL, and GCP.',
-    ],
-  },
-];
 
 export default function ExperiencePage() {
   return (
@@ -73,7 +27,7 @@ export default function ExperiencePage() {
               Work Experience
             </h1>
             <p className="text-lg lg:text-xl text-muted-foreground leading-relaxed">
-              Roles spanning AI platforms, fintech systems, and production SaaS — focused on
+              Roles spanning AI platforms, food-tech systems, and production SaaS — focused on
               scalable architecture and high-performance product delivery.
             </p>
           </div>
@@ -83,12 +37,12 @@ export default function ExperiencePage() {
       <section className="py-20 lg:py-32">
         <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
           <div className="space-y-0">
-            {experiences.map((job) => (
+            {experiences.map((job, i) => (
               <article
-                key={job.number}
+                key={job.company}
                 className="grid lg:grid-cols-[120px_1fr] gap-6 lg:gap-12 py-12 lg:py-16 border-b border-foreground/10"
               >
-                <span className="font-display text-3xl text-muted-foreground/40">{job.number}</span>
+                <span className="font-display text-3xl text-muted-foreground/40">{String(i + 1).padStart(2, '0')}</span>
                 <div>
                   <div className="flex flex-col md:flex-row md:items-baseline md:justify-between gap-2 mb-4">
                     <h2 className="text-3xl lg:text-4xl font-display">{job.role}</h2>
@@ -107,6 +61,20 @@ export default function ExperiencePage() {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section id="certificates" className="pb-20 lg:pb-32">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
+          <h2 className="text-3xl lg:text-5xl font-display mb-10">Certificates</h2>
+          <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {certificates.map((c) => (
+              <li key={c.name} className="rounded-xl border border-foreground/10 bg-foreground/[0.03] p-6">
+                <p className="text-lg leading-snug">{c.name}</p>
+                <p className="mt-3 font-mono text-xs text-muted-foreground">{c.issuer}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

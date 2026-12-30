@@ -1,33 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { experiences as allExperiences } from "@/lib/experience";
 
-const experiences = [
-  {
-    number: "01",
-    title: "AI Workflow Developer",
-    description: "AvyuktaVerseAi (Aug 2026 - Nov 2026)",
-    code: `Built AI-based automation workflows using Microsoft Power Platform. Designed intelligent process flows integrating LLMs with enterprise data sources. Delivered end-to-end AI-powered solutions for business process automation.`,
-  },
-  {
-    number: "02",
-    title: "SDE Intern",
-    description: "Polygnan (Aug 2026 - Sep 2026)",
-    code: `Built the administrative layer of EYFI — transforming student registration and platform activity into a centralized operational dashboard with registration management, activity monitoring, analytics, and admin workflows.`,
-  },
-  {
-    number: "03",
-    title: "Full Stack Developer",
-    description: "Kaana AI Technologies (Dec 2025 - June 2026)",
-    code: `Architected scalable Brand–Influencer marketplace. Implemented modular backend services with RBAC, integrated Exotel, and designed AI-powered influencer matching. Delivered cross-platform applications in Next.js and React Native.`,
-  },
-  {
-    number: "04",
-    title: "SDE Intern",
-    description: "SVS Food (July 2026 - August 2026)",
-    code: `Built ArcFace-powered employee attendance across React Native, Android native modules, and Swift/iOS. Integrated DigiLocker identity verification, WhatsApp Business messaging, support ticketing, and marketing broadcasts across Fastify, PostgreSQL, Prisma, Docker and GCP.`,
-  }
-];
+const experiences = allExperiences
+  .filter((job) => job.engineering)
+  .map((job, i) => ({
+    number: String(i + 1).padStart(2, "0"),
+    title: job.role,
+    description: `${job.company} (${job.period})`,
+    code: job.highlights.join(" ") || `${job.role} at ${job.company}.`,
+  }));
 
 export function HowItWorksSection() {
   const [activeStep, setActiveStep] = useState(0);
